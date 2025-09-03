@@ -1,103 +1,78 @@
-import Image from "next/image";
+"use client"
+import AuthBackgroundLayout from "@/components/AuthBackground";
+import { Button } from "@/components/base/button";
+import EmailInput from "@/components/base/email-input";
+import PasswordInput from "@/components/base/PasswordInput";
+import RadioButton from "@/components/base/radioButton";
+import HeaderText from "@/components/headerText";
+import LogoComponent from "@/components/LogoComponent";
+import StraightLine from "@/components/straightLineComponent";
+import { Form } from "antd";
+import { useState } from "react";
 
 export default function Home() {
+  const [rememberMe, setRememberMe] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const handleSelectRememberMe = () => {
+    setRememberMe(true);
+  }
+  interface LoginData {
+    email: string;
+    password: string;
+  }
+  const onFinish = (values: LoginData) => {
+    setLoading(true);
+  };
+  const onFinishFailed = () => {};
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <AuthBackgroundLayout>
+        <div className="w-full mt-[10px] bg-white px-5  lg:mt-[0px] lg:w-[460px] rounded-[30px] py-[25px]  flex-row justify-center "> 
+          <LogoComponent />
+          <div className="w-full mt-[10px] flex justify-center">
+            <HeaderText text="Login" />
+          </div>
+          <Form 
+            name="login_form_unique"
+            onFinish={onFinish}
+            onFinishFailed={onFinishFailed}
+            autoComplete="off"
+            id="form_group"
+           
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          <div className="w-full  pt-[20px] px-[0px] lg:px-[30px] ">
+              <StraightLine />
+              <div className="w-full mt-[20px]">
+                <EmailInput label="Email" message="Kindly input your Email Address" name="email"  placeholder="Enter email" />
+                  <PasswordInput label="Password" name="password" placeholder="Enter password" />
+                  <RadioButton 
+                    fontSize={14} 
+                    value={"yes"} 
+                    onClick={handleSelectRememberMe} 
+                    selected={rememberMe}
+                    name="Remember me"
+                  />
+                  <Button text="Login"
+                   isLoading={loading}
+                   disabled={loading}
+                   type="submit"
+                   />
+              </div>
+              <div className="w-full flex flex-row mt-[10px] lg:mt-[15px] justify-center">
+                <h1 className="text-center underline text-[#101828] font-[500] text-[14px]">Forgot Password</h1>
+              </div>
+              <div className="w-full flex flex-row mt-[10px]  lg:mt-[15px] justify-center">
+                <h1 className="text-center  text-[#101828] font-[400] text-[16px]">Don’t have an account?</h1>
+                <h1 className="text-center underline text-[#101828] font-[400] text-[16px] ml-2">Create now</h1>
+              </div>
+              <div className="w-full flex flex-row mt-[10px] lg:mt-[15px] justify-center">
+                <h1 className="text-center text-[#525252] font-[400] text-[16px]">
+                  Resend Activation link
+                </h1>
+              </div>
+          </div>
+          </Form>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    </AuthBackgroundLayout>
   );
 }
+
