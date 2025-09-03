@@ -26,7 +26,7 @@ export default function Home() {
   const onFinishFailed = () => {};
   return (
     <AuthBackgroundLayout>
-        <div className="w-full mt-[10px] bg-white px-5  lg:mt-[0px] lg:w-[460px] rounded-[30px] py-[25px]  flex-row justify-center "> 
+        <div className="w-full mt-[10px] bg-white px-5  lg:mt-[0px] lg:w-[460px] rounded-[30px] py-[20px]  flex-row justify-center "> 
           <LogoComponent />
           <div className="w-full mt-[10px] flex justify-center">
             <HeaderText text="Login" />
@@ -39,7 +39,7 @@ export default function Home() {
             id="form_group"
            
           >
-          <div className="w-full  pt-[20px] px-[0px] lg:px-[30px] ">
+          <div className="w-full  pt-[15px] px-[0px] lg:px-[30px] ">
               <StraightLine />
               <div className="w-full mt-[20px]">
                 <EmailInput label="Email" message="Kindly input your Email Address" name="email"  placeholder="Enter email" />
