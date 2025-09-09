@@ -15,6 +15,7 @@ const DashboardNavbar = ({ toggleSidebar }: { toggleSidebar: () => void }) => {
               src='/assets/images/auth/company-logo.png'
               width={100}
               height={100}
+              unoptimized
               className='w-[48px] h-[48px] rounded-full'
             />
             <div className="flex ml-2 w-[173px] flex-wrap">

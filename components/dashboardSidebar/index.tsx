@@ -79,7 +79,7 @@ const DashboardSidebar = ({
     <nav
     id="dashboard-sidebar"
     className={`
-      fixed top-0 left-0 h-screen w-64 z-50 transform transition-transform duration-300
+      fixed top-0 left-0 h-full w-64 z-50 transform transition-transform duration-300
       ${isOpen ? "translate-x-0" : "-translate-x-full"}
       lg:relative lg:translate-x-0
       flex flex-col justify-between

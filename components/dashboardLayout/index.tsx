@@ -25,7 +25,7 @@ const DashboardLayout = ({ children }: { children: ReactNode }) => {
         <DashboardSidebar isOpen={isSidebarOpen} close={closeSidebar} />
       </div>
       <div className="flex flex-col flex-1">
-        <div className="sticky top-0 right-0 z-20 lg:border-b-[2px] lg:border-[#F5F5F5]">
+        <div className="sticky top-0 right-0 z-20 lg:border-b-[2px] bg-white lg:border-[#F5F5F5]">
           <DashboardNavbar toggleSidebar={toggleSidebar} />
         </div>
         <main className="flex-1 overflow-y-auto px-4 lg:px-8 py-6">
