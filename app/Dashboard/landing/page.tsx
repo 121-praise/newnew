@@ -1,5 +1,8 @@
+import DashboardLayout from "@/components/dashboardLayout";
 function DashboardLanding() {
-    return ( <div> Dashboard landing</div> );
+    return ( <DashboardLayout>
+        <div> Dashboard landing</div>
+    </DashboardLayout> );
 }
 
 export default DashboardLanding;

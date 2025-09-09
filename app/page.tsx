@@ -63,8 +63,9 @@ export default function Home() {
               </div>
               <div className="w-full flex flex-row mt-[10px]  lg:mt-[15px] justify-center">
                 <h1 className="text-center  text-[#101828] font-[400] text-[16px]">Don’t have an account?</h1>
-               <Link href={"/Auth/register"}>
-                <h1 className="text-center underline text-[#101828] font-[400] text-[16px] ml-2">Create now</h1></Link>
+               <Link href={"/auth/register"}>
+                <h1 className="text-center underline text-[#101828] font-[400] text-[16px] ml-2">Create now</h1>
+                </Link>
               </div>
               <div className="w-full flex flex-row mt-[10px] lg:mt-[15px] justify-center">
                 <h1 className="text-center text-[#525252] font-[400] text-[16px]">
