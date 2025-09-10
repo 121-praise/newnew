@@ -1,8 +1,7 @@
-import React, { ChangeEvent } from "react";
-import Image from "next/image";
-import SearchIcon from "../../assets/svgs/grey-search-icon.svg";
+import React, { ChangeEvent } from "react";;
 import { Form, Input } from "antd";
 import { Rule } from "antd/es/form";
+import SearchIcon from "../../public/assets/icons/dashboard/search-icon.svg"
 
 interface SearchBarProps {
   name: string;
@@ -46,14 +45,11 @@ const SearchBar: React.FC<SearchBarProps> = ({
         placeholder={placeholder}
         disabled={disabled}
         onChange={onChange}
-        prefix={
-          <Image
-            src={SearchIcon}
-            width={24}
-            height={24}
-            alt="Search"
-            className="cursor-pointer mr-[5%]"
-          />
+        suffix={
+          <div className="flex items-center">
+            <SearchIcon />
+            <h1 className=" ml-2 font-medium text-[#101828] text-[16px]">Search</h1>
+          </div>
         }
         className="w-[313px] md:w-[500px] h-[50px] mt-[32px] md:mt-0 flex flex-row justify-center rounded-[100px] items-center"
       />

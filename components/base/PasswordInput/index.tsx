@@ -6,23 +6,24 @@ interface PasswordInputProps  {
   placeholder?: string;
   message?: string;
   label?: string;
-  pattern?: RegExp
-
+  pattern?: RegExp;
+  className?: string;
 }
 const PasswordInput = ({ 
   name, 
   placeholder, 
   message = " Please enter a minimum password length of 6 ", 
   label, 
-  pattern 
+  pattern ,
+  className
 }: PasswordInputProps) => {
   return (
-    <div className='w-full '>
+    <div className={className}>
       <label
         style={{
           zIndex: 2,
         }}
-        className='text-[#344054] z-10   text-sm font-medium'
+        className='text-[#344054] z-10 text-sm font-medium'
       >
         {label}
       </label>

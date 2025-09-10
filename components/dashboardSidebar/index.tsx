@@ -5,14 +5,6 @@ import ActiveHomeIcon from "../../public/assets/icons/dashboard/active-home-icon
 import InactiveHomeIcon from "../../public/assets/icons/dashboard/inactive-home-icon.svg";
 import ActiveMyApplicationsIcon from "../../public/assets/icons/dashboard/active-my-applications-icon.svg";
 import InactiveMyApplicationsIcon from "../../public/assets/icons/dashboard/inactive-my-applications-icon.svg";
-import ActiveInvoicesIcon from "../../public/assets/icons/dashboard/active-invoices-icon.svg";
-import InactiveInvoicesIcon from "../../public/assets/icons/dashboard/inactive-invoices-icon.svg";
-import ActiveProfileIcon from "../../public/assets/icons/dashboard/active-profile-icon.svg";
-import InactiveProfileIcon from "../../public/assets/icons/dashboard/inactive-profile-icon.svg";
-import ActiveBidApplicationsIcon from "../../public/assets/icons/dashboard/active-bid-applications-icon.svg";
-import InactiveBidApplicationsIcon from "../../public/assets/icons/dashboard/inactive-bid-applications-icon.svg";
-import ActiveDataPurchasesIcon from "../../public/assets/icons/dashboard/active-data-purchases.icon.svg";
-import InactiveDataPurchasesIcon from "../../public/assets/icons/dashboard/inactive-data-purchases.svg";
 import Logo from "../../public/assets/icons/dashboard/logo.svg";
 import React from "react";
 
@@ -40,50 +32,23 @@ const DashboardSidebar = ({
     },
     {
       id: 2,
-      path: "/Dashboard/my-applications",
-      name: "My Applications",
+      path: "/Dashboard/companies",
+      name: "Companies",
       icon: InactiveMyApplicationsIcon,
       activeIcon: ActiveMyApplicationsIcon,
-    },
-    {
-      id: 3,
-      path: "/Dashboard/invoices-and-payments",
-      name: "Invoices & Payments",
-      icon: InactiveInvoicesIcon,
-      activeIcon: ActiveInvoicesIcon
-    },
-    {
-      id: 4,
-      path: "/Dashboard/data-purchases",
-      name: "My Data Purchases",
-      icon: InactiveDataPurchasesIcon,
-      activeIcon: ActiveDataPurchasesIcon,
-    },
-    {
-      id: 5,
-      path: "/Dashboard/bid-applications",
-      name: "Bid Applications",
-      icon: InactiveBidApplicationsIcon,
-      activeIcon: ActiveBidApplicationsIcon,
-    },
-    {
-      id: 6,
-      path: "/Dashboard/my-profile",
-      name: "My Profile",
-      icon: InactiveProfileIcon,
-      activeIcon: ActiveProfileIcon,
     },
   ];
 
   return (
     <nav
     id="dashboard-sidebar"
-    className={`
-      fixed top-0 left-0 h-full w-64 z-50 transform transition-transform duration-300
-      ${isOpen ? "translate-x-0" : "-translate-x-full"}
-      lg:relative lg:translate-x-0
-      flex flex-col justify-between
-    `}
+      className={`
+    fixed top-0 left-0 h-full w-64 z-50
+    transform transition-transform duration-300
+    ${isOpen ? "translate-x-0" : "-translate-x-full"}
+    lg:translate-x-0
+    flex flex-col justify-between bg-[#00751F]
+  `}
   >
   {isOpen && (
     <button
@@ -105,7 +70,7 @@ const DashboardSidebar = ({
   <article className="pt-10 flex w-full justify-center items-start flex-1 overflow-y-auto">
     <ul className="w-[290px] px-5">
       {routes.map((route) => {
-        const isActive = path === route.path;
+        const isActive = path.includes(route.path);
         const Icon = isActive ? route.activeIcon : route.icon;
         return (
           <li

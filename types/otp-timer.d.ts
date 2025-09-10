@@ -4,15 +4,16 @@ declare module "otp-timer" {
   interface OtpTimerProps {
     minutes?: number;
     seconds?: number;
-    textColor?: string;
+    resend: () => void; 
+    text?: string;
     buttonText?: string;
-    backgroundColor?: string;
-    borderRadius?: number;
-    buttonTextColor?: string;
-    resend?: boolean;
-    resendButtonAction?: () => void;
-    resendButtonText?: string;
-    timeOutAction?: () => void;
+    textColor?: string;
+    buttonColor?: string;
+    background?: string;
+    buttonClassName?: string;
+    buttonStyle?: React.CSSProperties;
+    timerSpanClass?: string;
+    timerSpanStyle?: React.CSSProperties;
   }
 
   const OtpTimer: React.FC<OtpTimerProps>;

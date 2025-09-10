@@ -13,6 +13,7 @@ interface PhoneNumberinputComponentProps {
   otp?: string | number;
   setOtp?: (value: string | number) => void;
   value?: string;
+  className?: string;
   handleOnChange?: (
     value: string,
     data: CountryData,
@@ -28,9 +29,19 @@ export const PhoneNumberInput = ({
   handleOnChange,
   disabled,
   value,
+  label,
+  className
 }: PhoneNumberinputComponentProps) => {
   return (
-    <div className="w-full">
+    <div className={className}>
+       <label
+        style={{
+          zIndex: 2,
+        }}
+        className='text-[#344054] z-10   text-sm font-medium'
+      >
+        {label}
+      </label>
       <Form.Item
         name={name}
         rules={[

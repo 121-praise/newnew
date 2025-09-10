@@ -20,7 +20,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
 }) => {
   return (
     <div
-      className="flex flex-row  items-center justify-between w-[130px] cursor-pointer"
+      className="flex flex-row items-center justify-between  cursor-pointer"
       onClick={() => {
         if (!disabled) {
           onClick(value);
@@ -57,7 +57,7 @@ const RadioButton: React.FC<RadioButtonProps> = ({
         )}
       </div>
        <h1
-        className="font-euclid"
+        className="ml-2"
         style={{
           fontSize,
           fontStyle: "normal",

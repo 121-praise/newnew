@@ -20,14 +20,14 @@ interface SelectInputComponentProps {
   readonly placeholder?: string;
   readonly className?: string;
   readonly message?: string;
-  readonly label?: string;
+  readonly label: string;
   readonly type?: string;
   readonly disabled?: boolean;
   readonly rules?: Rule[];
   readonly maxLength?: number;
   readonly defaultValue?: string | number;
   readonly value?: string | number;
-  readonly options?: OptionType[];
+  readonly options: OptionType[];
   readonly onChange?: (value: string | number) => void;
 }
 
@@ -40,9 +40,18 @@ function CustomSelect({
   name,
   message,
   rules,
+  label
 }: SelectInputComponentProps) {
   return (
     <div className={className}>
+       <label
+        style={{
+          zIndex: 2,
+        }}
+        className='text-[#344054] z-10   text-sm font-medium'
+      >
+        {label}
+      </label>
       <Form.Item
         name={name}
         rules={
@@ -56,6 +65,7 @@ function CustomSelect({
       >
         <Select
           disabled={disabled}
+          key={options[0].id}
           className='!h-[44px] w-full !rounded-[8px] !bg-white !border-[#D0D5DD]'
           showSearch={false}
           placeholder={placeholder}

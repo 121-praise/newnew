@@ -1,8 +1,11 @@
 import DashboardLayout from "@/components/dashboardLayout";
-function DashboardLanding() {
+
+function CompaniesLandingPage() {
     return ( <DashboardLayout>
-        <div> Dashboard landing</div>
+        <div>
+        Companies page
+    </div>
     </DashboardLayout> );
 }
 
-export default DashboardLanding;
+export default CompaniesLandingPage;
