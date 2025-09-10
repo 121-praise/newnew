@@ -1,0 +1,10 @@
+#!/bin/sh
+
+echo "🔍 Running lint..."
+npm run lint || exit 1
+
+# echo "🧪 Running tests..."
+# npm test || exit 1
+
+echo "📏 Checking TypeScript types..."
+npm run type-check || exit 1
