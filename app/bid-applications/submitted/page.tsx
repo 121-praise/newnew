@@ -94,24 +94,24 @@ const tabOptions = [
 ];
 
 const SubmittedApplications = () => {
-  const [expandedRow, setExpandedRow] = useState(null);
+  const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("submitted");
   const [statusFilter, setStatusFilter] = useState("");
   const [blockFilter, setBlockFilter] = useState("");
   const router = useRouter();
 
-  const toggleRowExpansion = (id) => {
+  const toggleRowExpansion = (id: number) => {
     setExpandedRow(expandedRow === id ? null : id);
   };
 
-  const handleTabChange = (value) => {
+  const handleTabChange = (value: React.SetStateAction<string>) => {
     if (value !== activeTab) {
       setActiveTab(value);
       router.push(`/bid-applications/${value}`);
     }
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium ";
     switch (status) {
       case "Approved":

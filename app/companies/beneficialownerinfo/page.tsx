@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/table";
@@ -60,9 +60,18 @@ const BeneficialOwnerInfo: React.FC = () => {
     },
   ];
 
-  const handleTabChange = (tabId: string) => {
+  type TabId =
+    | "company-info"
+    | "shareholders-info"
+    | "directors-info"
+    | "management-team"
+    | "beneficial-owner-info"
+    | "technical-evaluation"
+    | "financial-commercial";
+
+  const handleTabChange = (tabId: TabId) => {
     // Define routes for each tab
-    const routes = {
+    const routes: Record<TabId, string> = {
       "company-info": "/companies/company-info",
       "shareholders-info": "/companies/shareholdersinfo",
       "directors-info": "/companies/directorsinfo",
@@ -72,7 +81,7 @@ const BeneficialOwnerInfo: React.FC = () => {
       "financial-commercial": "/companies/financialcommercial",
     };
     // Redirect to the corresponding route
-    router.push(routes[tabId] || "/companies/beneficialownerinfo"); // Default to technical-evaluation if tabId is invalid
+    router.push(routes[tabId]);
   };
 
   const handleBack = () => {
@@ -104,7 +113,7 @@ const BeneficialOwnerInfo: React.FC = () => {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
+                onClick={() => handleTabChange(tab.id as TabId)}
                 className={`px-4 py-2 rounded-full border text-sm transition-colors [font-family:'Inter',Helvetica] ${
                   activeTab === tab.id
                     ? "bg-[#0e9145] text-white border-[#0e9145]"

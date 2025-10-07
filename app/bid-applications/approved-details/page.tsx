@@ -9,9 +9,21 @@ const ApplicationDetails: React.FC = () => {
     window.history.back();
   };
 
-  const handleDownloadFile = () => {
+  function handleDownloadFile(event: React.MouseEvent<HTMLButtonElement, MouseEvent>): void {
+    event.preventDefault();
+    // Simulate file download (replace with actual file URL if available)
+    const fileUrl = "/sample-payment-proof.pdf"; // Update with actual file path or URL
+    const link = document.createElement("a");
+    link.href = fileUrl;
+    link.download = "payment-proof.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  /*const handleDownloadFile = () => {
     console.log('Download file clicked');
-  };
+  };*/
 
   return (
     <div className="min-h-screen bg-white">

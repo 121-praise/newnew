@@ -33,7 +33,7 @@ export default function Register() {
         email: "test@yopmail.com",
         type: "register",
     };
-    const onFinish = (values: RegisterData) => {
+    const onFinish = () => {
         setLoading(true);
         setTimeout(() => {
         router.push(

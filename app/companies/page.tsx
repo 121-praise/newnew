@@ -152,7 +152,7 @@ export default function DashboardHome() {
     }
   };
 
-  const handleViewCompany = (companyId: number) => {
+  const handleViewCompany = () => {
     router.push(`/companies/company-info`);
   };
 

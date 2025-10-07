@@ -1,5 +1,5 @@
 "use client";
-
+import Image from 'next/image';
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Calendar, Filter } from "lucide-react";
@@ -95,24 +95,24 @@ const tabOptions = [
 ];
 
 const ApprovedApplications = () => {
-  const [expandedRow, setExpandedRow] = useState(null);
+  const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("approved");
   const [statusFilter, setStatusFilter] = useState("");
   const [blockFilter, setBlockFilter] = useState("");
   const router = useRouter();
 
-  const toggleRowExpansion = (id) => {
+  const toggleRowExpansion = (id: number) => {
     setExpandedRow(expandedRow === id ? null : id);
   };
 
-  const handleTabChange = (value) => {
+  const handleTabChange = (value: React.SetStateAction<string>) => {
     if (value !== activeTab) {
       setActiveTab(value);
       router.push(`/bid-applications/${value}`);
     }
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium";
     switch (status) {
       case "Approved":
@@ -227,70 +227,84 @@ const ApprovedApplications = () => {
                   <th className="text-white font-semibold text-sm w-[180px] pl-4 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Application ID
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                      <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[130px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Company
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                      <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[120px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Block Name
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                      <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Date Created
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                      <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Date Submitted
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                      <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-24 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Status
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                      <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[100px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Action
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
+                     <Image
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        alt="Sort"
+                        width={13.3}
+                        height={13.3}
+                        className="w-[13.3px] h-[13.3px]"
                       />
                     </div>
                   </th>

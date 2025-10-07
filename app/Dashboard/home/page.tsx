@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Image from "next/image";
 import { 
   Calendar,
@@ -55,7 +54,6 @@ function DashboardHome() {
   ];
 
   // Calculate max value for chart scaling
-  const maxValue = Math.max(...chartData.flatMap(d => [d.totalInvoices, d.paidInvoices]));
   const chartHeight = 300;
   const yAxisMax = 1000;
 

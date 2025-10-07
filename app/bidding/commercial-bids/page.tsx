@@ -11,7 +11,7 @@ const CommercialBids: React.FC = () => {
 
   useEffect(() => {
     if (!router) {
-      console.warn("Router not yet mounted, skipping navigation setup.");
+      //console.warn("Router not yet mounted, skipping navigation setup.");
     }
   }, [router]);
 
