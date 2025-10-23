@@ -48,27 +48,42 @@ const tabOptions = [
   { value: "data-purchase-invoices", label: "Data Purchase Invoices" },
 ];
 
+const routes = {
+  "all-invoices": "/invoices/all-invoices",
+  "pending-invoices": "/invoices/pending-invoices",
+  "paid-invoices": "/invoices/paid-invoices",
+  "unpaid-invoices": "/invoices/unpaid-invoices",
+  "data-purchase-invoices": "/invoices/data-purchase-invoices"
+};
+
 const PendingInvoices = () => {
   const [activeTab, setActiveTab] = useState("pending-invoices");
   const [statusFilter, setStatusFilter] = useState("");
   const [dateRangeFilter, setDateRangeFilter] = useState({ from: "", to: "" });
   const router = useRouter();
 
-  const handleTabChange = (value) => {
+  const handleTabChange = (value: keyof typeof routes) => {
     if (value !== activeTab) {
       setActiveTab(value);
-      const routes = {
-        "all-invoices": "/invoices/all-invoices",
-        "pending-invoices": "/invoices/pending-invoices",
-        "paid-invoices": "/invoices/paid-invoices",
-        "unpaid-invoices": "/invoices/unpaid-invoices",
-        "data-purchase-invoices": "/invoices/data-purchase-invoices"
-      };
       router.push(routes[value]);
     }
   };
 
-  const getStatusBadge = (status) => {
+  interface Invoice {
+    id: number;
+    sn: string;
+    paymentReference: string;
+    company: string;
+    type: string;
+    amount: string;
+    created: string;
+    approvalDate: string;
+    status: string;
+  }
+
+  type InvoiceStatus = "Paid" | "Unpaid" | "Pending" | string;
+
+  const getStatusBadge = (status: InvoiceStatus): string => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium";
     switch (status) {
       case "Paid":
@@ -155,7 +170,7 @@ const PendingInvoices = () => {
           {tabOptions.map((tab) => (
             <button
               key={tab.value}
-              onClick={() => handleTabChange(tab.value)}
+              onClick={() => handleTabChange(tab.value as keyof typeof routes)}
               className={`min-w-[160px] flex justify-center px-4 py-3 rounded-[30px] border transition-colors ${
                 activeTab === tab.value
                   ? "bg-[#0e9145] text-white border-[#0e9145] font-semibold"

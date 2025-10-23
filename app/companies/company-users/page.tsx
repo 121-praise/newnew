@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Button } from "@/components/button";
 import { useParams } from "next/navigation";
 import { Card, CardContent } from "@/components/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Table";
 import Image from "next/image";
 import {
   Collapsible,
@@ -15,7 +15,23 @@ const CompanyUsers: React.FC = () => {
   const params = useParams();
   const id = params?.id || "1";
 
-  const users = [
+  type User = {
+    id: number;
+    sn: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    country: string;
+    state: string;
+    city: string;
+    action: string;
+    details?: {
+      phone?: string;
+      address?: string;
+    };
+  };
+
+  const users: User[] = [
     {
       id: 1,
       sn: "1",
@@ -26,6 +42,10 @@ const CompanyUsers: React.FC = () => {
       state: "Lagos",
       city: "Ikeja",
       action: "***",
+      details: {
+        phone: "08012345678",
+        address: "123 Main St, Ikeja",
+      },
     },
     {
       id: 2,
@@ -37,6 +57,10 @@ const CompanyUsers: React.FC = () => {
       state: "Lagos",
       city: "Ikeja",
       action: "***",
+      details: {
+        phone: "08087654321",
+        address: "456 Side Rd, Ikeja",
+      },
     },
     {
       id: 3,
@@ -48,6 +72,10 @@ const CompanyUsers: React.FC = () => {
       state: "Lagos",
       city: "Ikeja",
       action: "***",
+      details: {
+        phone: "08011223344",
+        address: "789 Market St, Ikeja",
+      },
     },
     {
       id: 4,
@@ -59,6 +87,10 @@ const CompanyUsers: React.FC = () => {
       state: "Lagos",
       city: "Ikeja",
       action: "***",
+      details: {
+        phone: "08099887766",
+        address: "321 Broad St, Ikeja",
+      },
     },
   ];
 
@@ -73,7 +105,7 @@ const CompanyUsers: React.FC = () => {
       <div className="mb-3">
         <Button
           className="flex items-center text-gray-600 hover:text-gray-800"
-          href={`/companies/company-info`}
+          onClick={() => window.location.href = "/companies/company-info"}
         >
           <span className="mr-2">&lt;</span> Back
         </Button>

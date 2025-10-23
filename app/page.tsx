@@ -127,7 +127,7 @@ export default function Home() {
               
               <div className="w-full flex flex-row mt-[15px] justify-center items-center">
                 <h1 className="text-center text-[#101828] font-[400] text-[14px]">
-                  Don't have an account?
+                  Dont have an account?
                 </h1>
                 <Link href={"/Auth/register"}>
                   <h1 className="text-center underline text-[#1D5D3F] font-[500] text-[14px] cursor-pointer ml-2 hover:text-[#155A37]">

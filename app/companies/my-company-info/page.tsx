@@ -55,7 +55,7 @@ const MyCompanyInfo: React.FC = () => {
         {/* Left Side - Form Container */}
         <div className="w-full bg-white rounded-xl border border-gray-200 p-4 overflow-y-auto">
           <h2 className="font-semibold text-black text-base mb-4">
-            Fill out your company's information
+            Fill out your companys information
           </h2>
 
           <div className="flex flex-col gap-3">
@@ -271,7 +271,7 @@ const MyCompanyInfo: React.FC = () => {
             {/* Organization's Chart */}
             <div>
               <label className="font-medium text-gray-700 text-xs block mb-1">
-                Organization's Chart
+                Organizations Chart
               </label>
               <div className="flex items-stretch bg-gray-50 border border-gray-300 rounded-lg overflow-hidden">
                 <button

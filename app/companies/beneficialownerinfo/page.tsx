@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Table";
 import Image from "next/image";
 
 const BeneficialOwnerInfo: React.FC = () => {
@@ -141,21 +141,39 @@ const BeneficialOwnerInfo: React.FC = () => {
             <hr className="border-t border-gray-300 mb-3" />
             <div className="space-y-3">
               <div className="flex items-center">
-                <div className="w-3 h-3 bg-[#0e9145] rounded-full mr-3"></div>
+                <Image
+                  src="/assets/icons/companies/Group 3.svg"
+                  alt="Active"
+                  width={12}
+                  height={12}
+                  className="w-3 h-3 mr-3"
+                />
                 <span className="font-medium text-gray-800 text-semibold [font-family:'Inter',Helvetica]">
                   Maxfront Tech Banks
                 </span>
               </div>
               <hr className="border-t border-gray-300" />
               <div className="flex items-center text-gray-600">
-                <div className="w-3 h-3 border-2 border-gray-300 rounded-full mr-3"></div>
+                <Image
+                  src="/assets/icons/companies/Group 1.svg"
+                  alt="Inactive"
+                  width={12}
+                  height={12}
+                  className="w-3 h-3 mr-3"
+                />
                 <span className="text-semibold [font-family:'Inter',Helvetica]">
                   Frontmax Integrated Limited
                 </span>
               </div>
               <hr className="border-t border-gray-300" />
               <div className="flex items-center text-gray-600">
-                <div className="w-3 h-3 border-2 border-gray-300 rounded-full mr-3"></div>
+                <Image
+                  src="/assets/icons/companies/Group 1.svg"
+                  alt="Inactive"
+                  width={12}
+                  height={12}
+                  className="w-3 h-3 mr-3"
+                />
                 <span className="text-semibold [font-family:'Inter',Helvetica]">
                   3rd-eye Integrated Oil Limited
                 </span>
@@ -262,15 +280,12 @@ const BeneficialOwnerInfo: React.FC = () => {
                           </TableCell>
                         </TableRow>
                       ))}
-                      
-                      
                     </TableBody>
                   </Table>
                 </div>
 
                 <div className="flex items-center justify-between pt-3 pb-4 px-6 border-t border-[#e4e7ec]">
                   <span className="text-sm text-gray-600">Page 1 of 10</span>
-                 
                 </div>
               </CardContent>
             </Card>

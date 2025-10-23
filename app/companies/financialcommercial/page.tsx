@@ -3,9 +3,10 @@
 import React, { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 const TechnicalEvaluation: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("Financial/Commercial");
+  const [activeTab, setActiveTab] = useState("financial-commercial");
   const router = useRouter();
 
   const tabs = [
@@ -30,9 +31,18 @@ const TechnicalEvaluation: React.FC = () => {
     { title: "Host Community Development Fund Initiative", action: "View" },
   ];
 
+  type TabId =
+    | "company-info"
+    | "shareholders-info"
+    | "directors-info"
+    | "management-team"
+    | "beneficial-owner-info"
+    | "technical-evaluation"
+    | "financial-commercial";
+
   const handleTabChange = (tabId: string) => {
     // Define routes for each tab
-    const routes = {
+    const routes: Record<TabId, string> = {
       "company-info": "/companies/company-info",
       "shareholders-info": "/companies/shareholdersinfo",
       "directors-info": "/companies/directorsinfo",
@@ -42,7 +52,7 @@ const TechnicalEvaluation: React.FC = () => {
       "financial-commercial": "/companies/financialcommercial",
     };
     // Redirect to the corresponding route
-    router.push(routes[tabId] || "/companies/financialcommercial"); // Default to technical-evaluation if tabId is invalid
+    router.push(routes[tabId as TabId] || "/companies/financialcommercial"); // Default to financial-commercial if tabId is invalid
   };
 
   const handleBack = () => {
@@ -102,21 +112,39 @@ const TechnicalEvaluation: React.FC = () => {
             <hr className="border-t border-gray-300 mb-3" />
             <div className="space-y-3">
               <div className="flex items-center">
-                <div className="w-3 h-3 bg-[#0e9145] rounded-full mr-3"></div>
+                <Image
+                  src="/assets/icons/companies/Group 3.svg"
+                  alt="Active"
+                  width={12}
+                  height={12}
+                  className="w-3 h-3 mr-3"
+                />
                 <span className="font-medium text-gray-800 text-semibold [font-family:'Inter',Helvetica]">
                   Maxfront Tech Banks
                 </span>
               </div>
               <hr className="border-t border-gray-300" />
               <div className="flex items-center text-gray-600">
-                <div className="w-3 h-3 border-2 border-gray-300 rounded-full mr-3"></div>
+                <Image
+                  src="/assets/icons/companies/Group 1.svg"
+                  alt="Inactive"
+                  width={12}
+                  height={12}
+                  className="w-3 h-3 mr-3"
+                />
                 <span className="text-semibold [font-family:'Inter',Helvetica]">
                   Frontmax Integrated Limited
                 </span>
               </div>
               <hr className="border-t border-gray-300" />
               <div className="flex items-center text-gray-600">
-                <div className="w-3 h-3 border-2 border-gray-300 rounded-full mr-3"></div>
+                <Image
+                  src="/assets/icons/companies/Group 1.svg"
+                  alt="Inactive"
+                  width={12}
+                  height={12}
+                  className="w-3 h-3 mr-3"
+                />
                 <span className="text-semibold [font-family:'Inter',Helvetica]">
                   3rd-eye Integrated Oil Limited
                 </span>
@@ -132,7 +160,7 @@ const TechnicalEvaluation: React.FC = () => {
                 All Requirements
               </h4>
               <div className="bg-white rounded-xl border border-gray-200 p-6">
-                 <div className="mb-4">
+                <div className="mb-4">
                   <span className="[font-family:'Inter',Helvetica] font-normal text-[#6b7280] text-sm">
                     Documents
                   </span>

@@ -325,9 +325,12 @@ const ApprovedApplications = () => {
                         </span>
                       </td>
                       <td className="pr-2.5 py-3">
-                        <span className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer">
+                        <button
+                          onClick={() => router.push('/companies/company-info')}
+                          className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer hover:text-blue-800"
+                        >
                           {application.company}
-                        </span>
+                        </button>
                       </td>
                       <td className="px-2.5 py-3">
                         <span className="font-normal text-[#090a0b] text-[15px]">
@@ -408,7 +411,10 @@ const ApprovedApplications = () => {
                             </div>
                             <div className="w-full h-px bg-gray-200"></div>
                             <div className="flex justify-end gap-[17px]">
-                              <button className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                              <button
+                                onClick={() => router.push('/companies/company-info')}
+                                className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                              >
                                 <img
                                   className="w-4 h-4"
                                   alt="View"

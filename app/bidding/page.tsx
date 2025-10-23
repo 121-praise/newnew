@@ -77,7 +77,7 @@ const Bidding: React.FC = () => {
         <button
           onClick={() => handleTabChange('bidding')}
           className={`px-8 py-3 rounded-full text-sm font-medium transition-all ${
-            activeTab === 'bids'
+            activeTab === 'bidding'
               ? "bg-[#0e9145] text-white"
               : "bg-white text-gray-700 border border-gray-300"
           }`}

@@ -1,42 +1,40 @@
 "use client";
-import Image from "next/image";
-import { 
-  Calendar,
-  ChevronDown
-} from "lucide-react";
+import React from "react";
+import { Calendar, ChevronDown } from "lucide-react";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
 
 function DashboardHome() {
   const statsData = [
     {
-      iconPath: "/assets/icons/companies/total-total-companies.svg", // Add your icon path here
+      iconPath: "/assets/icons/companies/total-total-companies.svg",
       label: "Total Companies",
       value: "14",
       bgColor: "bg-blue-50",
       iconColor: "text-blue-500"
     },
     {
-      iconPath: "/assets/icons/companies/total-prequalified-companies.svg", // Add your icon path here
+      iconPath: "/assets/icons/companies/total-prequalified-companies.svg",
       label: "Prequalified Companies",
       value: "17",
       bgColor: "bg-purple-50",
       iconColor: "text-purple-500"
     },
     {
-      iconPath: "/assets/icons/dashboard/number-of-transactions-icon.svg", // Add your icon path here
+      iconPath: "/assets/icons/dashboard/number-of-transactions-icon.svg",
       label: "Total Invoices",
       value: "950",
       bgColor: "bg-red-50",
       iconColor: "text-red-500"
     },
     {
-      iconPath: "/assets/icons/dashboard/total-paid-invoice-icon.svg", // Add your icon path here
+      iconPath: "/assets/icons/dashboard/total-paid-invoice-icon.svg",
       label: "Paid Invoices",
       value: "900",
       bgColor: "bg-teal-50",
       iconColor: "text-teal-500"
     },
     {
-      iconPath: "/assets/icons/companies/total-unpaid-icon.svg", // Add your icon path here
+      iconPath: "/assets/icons/companies/total-unpaid-icon.svg",
       label: "Unpaid Invoices",
       value: "50",
       bgColor: "bg-yellow-50",
@@ -53,12 +51,8 @@ function DashboardHome() {
     { month: "Jun", totalInvoices: 680, paidInvoices: 590 }
   ];
 
-  // Calculate max value for chart scaling
-  const chartHeight = 300;
-  const yAxisMax = 1000;
-
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen ">
       {/* Main Content */}
       <div className="p-8">
         {/* Welcome Header */}
@@ -70,7 +64,7 @@ function DashboardHome() {
         <div className="grid grid-cols-5 gap-4 mb-4">
           {statsData.map((stat, index) => (
             <div key={index} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-              <Image
+              <img
                 src={stat.iconPath}
                 alt={stat.label}
                 width={40}
@@ -106,61 +100,44 @@ function DashboardHome() {
             </div>
           </div>
 
-          {/* Custom Bar Chart */}
-          <div className="relative" style={{ height: `${chartHeight}px` }}>
-            {/* Y-axis labels */}
-            <div className="absolute left-0 top-0 bottom-8 w-12 flex flex-col justify-between text-xs text-gray-500">
-              <span>1k</span>
-              <span>750</span>
-              <span>500</span>
-              <span>250</span>
-              <span>0</span>
-            </div>
-
-            {/* Chart area */}
-            <div className="absolute left-14 right-0 top-0 bottom-8">
-              {/* Grid lines */}
-              <div className="relative h-full">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <div
-                    key={i}
-                    className="absolute left-0 right-0 border-t border-gray-200"
-                    style={{ top: `${i * 25}%` }}
-                  ></div>
-                ))}
-
-                {/* Bars */}
-                <div className="absolute inset-0 flex items-end justify-around px-4">
-                  {chartData.map((data, index) => (
-                    <div key={index} className="flex items-end gap-2 flex-1 justify-center">
-                      {/* Total Invoices Bar */}
-                      <div
-                        className="bg-orange-400 rounded-t w-10 transition-all hover:opacity-80"
-                        style={{
-                          height: `${(data.totalInvoices / yAxisMax) * 100}%`,
-                        }}
-                        title={`Total: ${data.totalInvoices}`}
-                      ></div>
-                      {/* Paid Invoices Bar */}
-                      <div
-                        className="bg-teal-400 rounded-t w-10 transition-all hover:opacity-80"
-                        style={{
-                          height: `${(data.paidInvoices / yAxisMax) * 100}%`,
-                        }}
-                        title={`Paid: ${data.paidInvoices}`}
-                      ></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* X-axis labels */}
-            <div className="absolute left-14 right-0 bottom-0 flex justify-around text-xs text-gray-600">
-              {chartData.map((data, index) => (
-                <span key={index} className="flex-1 text-center">{data.month}</span>
-              ))}
-            </div>
+          {/* Recharts Bar Chart */}
+          <div className="h-[300px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart 
+                data={chartData}
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+                barGap={8}
+                barCategoryGap="20%"
+              >
+                <CartesianGrid strokeDasharray="0" stroke="#E5E7EB" vertical={false} />
+                <XAxis 
+                  dataKey="month" 
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#6B7280', fontSize: 12 }}
+                />
+                <YAxis 
+                  domain={[0, 1000]}
+                  ticks={[0, 250, 500, 750, 1000]}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: '#6B7280', fontSize: 12 }}
+                  tickFormatter={(value) => value === 1000 ? '1k' : value}
+                />
+                <Bar 
+                  dataKey="totalInvoices" 
+                  fill="#FB923C" 
+                  radius={[8, 8, 0, 0]}
+                  maxBarSize={40}
+                />
+                <Bar 
+                  dataKey="paidInvoices" 
+                  fill="#2DD4BF" 
+                  radius={[8, 8, 0, 0]}
+                  maxBarSize={40}
+                />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </div>

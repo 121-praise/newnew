@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -7,6 +6,7 @@ import Link from 'next/link';
 
 const CommercialBids: React.FC = () => {
   const [activeTab, setActiveTab] = useState('commercial-bids');
+  const [selectedBlock, setSelectedBlock] = useState<string | null>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -20,6 +20,10 @@ const CommercialBids: React.FC = () => {
       setActiveTab(value);
       router.push(`/${value}`);
     }
+  };
+
+  const handleBlockClick = (block: string) => {
+    setSelectedBlock(block);
   };
 
   const commercialBidsData = [
@@ -53,6 +57,14 @@ const CommercialBids: React.FC = () => {
     "PPL-269", "PPL-270", "PPL-271", "PPL-300-C5", "PPL-301-C5"
   ];
 
+  // Filter or map the data based on selected block
+  const displayData = selectedBlock 
+    ? commercialBidsData.map(item => ({
+        ...item,
+        block: selectedBlock
+      }))
+    : commercialBidsData;
+
   return (
     <div className="flex flex-col w-full items-start gap-6 min-h-screen px-8 pt-4 pb-8 bg-white">
       <h1 className="font-bold text-black text-4xl">
@@ -64,7 +76,7 @@ const CommercialBids: React.FC = () => {
         <button
           onClick={() => handleTabChange('bidding')}
           className={`px-8 py-3 rounded-full text-sm font-medium transition-all ${
-            activeTab === 'bids'
+            activeTab === 'bidding'
               ? "bg-[#0e9145] text-white"
               : "bg-white text-gray-700 border border-gray-300"
           }`}
@@ -98,13 +110,36 @@ const CommercialBids: React.FC = () => {
         {blocks.map((block, index) => (
           <div 
             key={index}
-            className="flex items-center justify-between px-4 py-2.5 border border-gray-300 rounded-md bg-white hover:border-gray-400 cursor-pointer transition-colors"
+            onClick={() => handleBlockClick(block)}
+            className={`flex items-center justify-between px-4 py-2.5 border rounded-md cursor-pointer transition-colors ${
+              selectedBlock === block
+                ? "border-[#0e9145] bg-green-50"
+                : "border-gray-300 bg-white hover:border-gray-400"
+            }`}
           >
-            <span className="text-sm text-gray-700">{block}</span>
-            <ChevronDown className="w-4 h-4 text-gray-500" />
+            <span className={`text-sm ${selectedBlock === block ? "text-[#0e9145] font-medium" : "text-gray-700"}`}>
+              {block}
+            </span>
+            <ChevronDown className={`w-4 h-4 ${selectedBlock === block ? "text-[#0e9145]" : "text-gray-500"}`} />
           </div>
         ))}
       </div>
+
+      {/* Selected Block Indicator */}
+      {selectedBlock && (
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-gray-600">Showing results for:</span>
+          <span className="px-3 py-1 bg-[#0e9145] text-white text-sm rounded-full font-medium">
+            {selectedBlock}
+          </span>
+          <button 
+            onClick={() => setSelectedBlock(null)}
+            className="text-sm text-gray-600 underline hover:text-gray-800"
+          >
+            Clear filter
+          </button>
+        </div>
+      )}
 
       {/* Data Table */}
       <div className="w-full bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
@@ -148,7 +183,7 @@ const CommercialBids: React.FC = () => {
               </tr>
             </thead>
             <tbody>
-              {commercialBidsData.map((item, index) => (
+              {displayData.map((item, index) => (
                 <tr key={item.id} className="border-b border-gray-200 hover:bg-gray-50">
                   <td className="px-6 py-3 text-sm text-gray-900">
                     {item.sn}

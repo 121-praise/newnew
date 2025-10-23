@@ -214,7 +214,7 @@ export default function DashboardHome() {
                 <img
                   className="absolute right-3.5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500"
                   alt="Calendar"
-                  src="/assets/icons/companies/export.svg"
+                  src="/assets/icons/companies/calender.svg"
                 />
               </div>
             </div>
@@ -283,7 +283,7 @@ export default function DashboardHome() {
           <CardContent className="p-0">
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#0e9145] border-b-[1.11px] border-[#d2d6db] hover:bg-[#0e9145]">
+                <TableRow className="bg-[#0e9145] border-b-[1.11px] border-[#d2d6db] hover:bg-[#0e9147]">
                   <TableHead className="text-white font-semibold text-sm w-12 pl-4 pr-2.5">
                     SN
                   </TableHead>
@@ -476,7 +476,7 @@ export default function DashboardHome() {
                             />
                             <div className="flex justify-end gap-[17px]">
                               <Button 
-                                onClick={() => handleViewCompany(company.id)}
+                                onClick={handleViewCompany}
                                 className="h-auto bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-3 py-1.5 gap-0.5"
                               >
                                 <img

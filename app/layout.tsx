@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { JSX } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { usePathname, useRouter } from "next/navigation";
 import "./globals.css";
@@ -43,7 +43,7 @@ const LayoutContent = ({ children }: RootLayoutProps): JSX.Element => {
     {
       icon: "/assets/icons/dashboard/inactive-my-applications-icon.svg",
       label: "Bid Applications",
-      path: "/bid-applications",
+      path: "/bid-applications/bid-applications",
     },
     {
       icon: "/assets/icons/dashboard/inactive-bid-applications-icon.svg",

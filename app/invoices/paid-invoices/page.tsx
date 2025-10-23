@@ -131,33 +131,59 @@ const PaidInvoices = () => {
   const [dateRangeFilter, setDateRangeFilter] = useState({ from: "", to: "" });
   const router = useRouter();
 
-  const handleTabChange = (value) => {
-    if (value !== activeTab) {
-      setActiveTab(value);
-      const routes = {
-        "all-invoices": "/invoices/all-invoices",
-        "pending-invoices": "/invoices/pending-invoices",
-        "paid-invoices": "/invoices/paid-invoices",
-        "unpaid-invoices": "/invoices/unpaid-invoices",
-        "data-purchase-invoices": "/invoices/data-purchase-invoices"
-      };
-      router.push(routes[value]);
-    }
-  };
+interface TabOption {
+    value: string;
+    label: string;
+}
 
-  const getStatusBadge = (status) => {
+interface Invoice {
+    id: number;
+    sn: string;
+    paymentReference: string;
+    company: string;
+    type: string;
+    amount: string;
+    created: string;
+    approvalDate: string;
+    status: string;
+}
+
+interface DateRangeFilter {
+    from: string;
+    to: string;
+}
+
+const handleTabChange = (value: string) => {
+    if (value !== activeTab) {
+        setActiveTab(value);
+        const routes: Record<string, string> = {
+            "all-invoices": "/invoices/all-invoices",
+            "pending-invoices": "/invoices/pending-invoices",
+            "paid-invoices": "/invoices/paid-invoices",
+            "unpaid-invoices": "/invoices/unpaid-invoices",
+            "data-purchase-invoices": "/invoices/data-purchase-invoices"
+        };
+        router.push(routes[value]);
+    }
+};
+
+interface StatusBadgeProps {
+    status: string;
+}
+
+const getStatusBadge = (status: StatusBadgeProps["status"]): string => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium";
     switch (status) {
-      case "Paid":
-        return `${baseClasses} bg-green-100 text-green-800`;
-      case "Unpaid":
-        return `${baseClasses} bg-red-100 text-red-800`;
-      case "Pending":
-        return `${baseClasses} bg-orange-100 text-orange-800`;
-      default:
-        return `${baseClasses} bg-gray-100 text-gray-800`;
+        case "Paid":
+            return `${baseClasses} bg-green-100 text-green-800`;
+        case "Unpaid":
+            return `${baseClasses} bg-red-100 text-red-800`;
+        case "Pending":
+            return `${baseClasses} bg-orange-100 text-orange-800`;
+        default:
+            return `${baseClasses} bg-gray-100 text-gray-800`;
     }
-  };
+};
 
   return (
     <div className="flex flex-col w-full items-start gap-6 relative p-6">

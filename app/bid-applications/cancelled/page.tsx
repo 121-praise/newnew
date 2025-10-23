@@ -96,12 +96,12 @@ const tabOptions = [
 
 const CancelledApplications = () => {
   const [expandedRow, setExpandedRow] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState("cancelled"); // Changed to lowercase for consistency
+  const [activeTab, setActiveTab] = useState("cancelled");
   const [statusFilter, setStatusFilter] = useState("");
   const [blockFilter, setBlockFilter] = useState("");
   const router = useRouter();
 
-  const toggleRowExpansion = (id: number | React.SetStateAction<null>) => {
+  const toggleRowExpansion = (id: number) => {
     setExpandedRow(expandedRow === id ? null : id);
   };
 
@@ -203,9 +203,7 @@ const CancelledApplications = () => {
               onClick={() => handleTabChange(tab.value)}
               className={`min-w-[160px] flex justify-center px-4 py-3 rounded-[30px] border transition-colors ${
                 activeTab === tab.value
-                  ? tab.value === "cancelled"
-                    ? "bg-[#0e9145] text-white border-[#0e9145] font-semibold"
-                    : "bg-[#0e9145] text-white border-[#0e9145] font-semibold"
+                  ? "bg-[#0e9145] text-white border-[#0e9145] font-semibold"
                   : "bg-transparent text-neutral-600 border-neutral-200 font-normal hover:bg-gray-50"
               } text-sm`}
             >
@@ -311,9 +309,12 @@ const CancelledApplications = () => {
                         </span>
                       </td>
                       <td className="pr-2.5 py-3">
-                        <span className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer">
+                        <button
+                          onClick={() => router.push('/companies/company-info')}
+                          className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer hover:text-blue-800"
+                        >
                           {application.company}
-                        </span>
+                        </button>
                       </td>
                       <td className="px-2.5 py-3">
                         <span className="font-normal text-[#090a0b] text-[15px]">
@@ -394,7 +395,10 @@ const CancelledApplications = () => {
                             </div>
                             <div className="w-full h-px bg-gray-200"></div>
                             <div className="flex justify-end gap-[17px]">
-                              <button className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                              <button
+                                onClick={() => router.push('/companies/company-info')}
+                                className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                              >
                                 <img
                                   className="w-4 h-4"
                                   alt="View"

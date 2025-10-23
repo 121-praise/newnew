@@ -2,6 +2,8 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Calendar, Filter } from "lucide-react";
+import { Modal } from "antd";
+import Image from "next/image";
 
 const bidApplicationsData = [
   {
@@ -94,24 +96,40 @@ const tabOptions = [
 ];
 
 const SubmittedApplications = () => {
-  const [expandedRow, setExpandedRow] = useState<number | null>(null);
+  const [expandedRow, setExpandedRow] = useState(null);
   const [activeTab, setActiveTab] = useState("submitted");
   const [statusFilter, setStatusFilter] = useState("");
   const [blockFilter, setBlockFilter] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [comment, setComment] = useState("");
   const router = useRouter();
 
-  const toggleRowExpansion = (id: number) => {
+  const showModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleOk = () => {
+    setIsModalOpen(false);
+    setComment("");
+  };
+
+  const handleCancel = () => {
+    setIsModalOpen(false);
+    setComment("");
+  };
+
+  const toggleRowExpansion = (id) => {
     setExpandedRow(expandedRow === id ? null : id);
   };
 
-  const handleTabChange = (value: React.SetStateAction<string>) => {
+  const handleTabChange = (value) => {
     if (value !== activeTab) {
       setActiveTab(value);
       router.push(`/bid-applications/${value}`);
     }
   };
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status) => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium ";
     switch (status) {
       case "Approved":
@@ -127,6 +145,61 @@ const SubmittedApplications = () => {
 
   return (
     <div className="flex flex-col w-full items-start gap-6 relative p-6">
+      <Modal
+        title="Add a Comment"
+        open={isModalOpen}
+        onOk={handleOk}
+        onCancel={handleCancel}
+        footer={null}
+        width={500}
+      >
+        <div className="py-4">
+          <p className="text-sm text-gray-600 mb-4">
+            Enter a comment, before approving this application.
+          </p>
+          
+          <div className="mb-6">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Comment<span className="text-red-600">*</span>
+            </label>
+            <textarea
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              rows={4}
+              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0e9145] focus:border-transparent resize-none"
+              placeholder="Enter a comment "
+            />
+          </div>
+
+          <div className="flex justify-end gap-3">
+            <button
+              onClick={handleCancel}
+              className="px-6 py-2 border border-gray-300 rounded-lg text-sm font-medium text-red-600 hover:bg-gray-50 transition-colors flex items-center gap-1.5"
+            >
+              <Image
+                src="/assets/icons/companies/close-circle.svg"
+                alt="Close"
+                width={16}
+                height={16}
+              />
+              Cancel
+            </button>
+            <button
+              onClick={handleOk}
+              className="px-6 py-2 bg-[#0e9145] hover:bg-[#0c7a38] text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5"
+            >
+              <Image
+                src="/assets/icons/companies/tick-circle.svg"
+                alt="Approve"
+                width={16}
+                height={16}
+              />
+              Approve
+            </button>
+          </div>
+        </div>
+      </Modal>
+
       <div className="flex flex-col w-full items-start gap-4 relative">
         <div className="flex items-center justify-between w-full">
           <h1 className="font-bold text-black text-4xl text-[32px] tracking-[0] leading-[43.2px] font-inter">
@@ -222,71 +295,57 @@ const SubmittedApplications = () => {
                   <th className="text-white font-semibold text-sm w-[180px] pl-4 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Application ID
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[130px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Company
-                      <img
-                        className="w-[17.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[120px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Block Name
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Date Created
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Date Submitted
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-24 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Status
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[100px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Action
-                      <img
-                        className="w-[13.3px] h-[13.3px]"
-                        alt="Sort"
-                        src="/assets/icons/companies/chevrons-up-down.svg"
-                      />
+                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                      </svg>
                     </div>
                   </th>
                 </tr>
@@ -306,9 +365,12 @@ const SubmittedApplications = () => {
                         </span>
                       </td>
                       <td className="pr-2.5 py-3">
-                        <span className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer">
+                        <button
+                          onClick={() => router.push('/companies/company-info')}
+                          className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer hover:text-blue-800"
+                        >
                           {application.company}
-                        </span>
+                        </button>
                       </td>
                       <td className="px-2.5 py-3">
                         <span className="font-normal text-[#090a0b] text-[15px]">
@@ -333,15 +395,11 @@ const SubmittedApplications = () => {
                       <td className="pr-2.5 py-3">
                         <button
                           onClick={() => toggleRowExpansion(application.id)}
-                          className="flex items-center justify-center hover:bg-gray-50"
+                          className="flex items-center justify-center hover:bg-gray-50 p-1 rounded"
                         >
-                          <img
-                            className={`w-5 h-5 transition-transform ${
-                              expandedRow === application.id ? 'rotate-180' : ''
-                            }`}
-                            alt="Toggle"
-                            src="/assets/icons/companies/arrow-square-down.svg"
-                          />
+                          <svg className={`w-5 h-5 text-gray-600 transition-transform ${expandedRow === application.id ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                          </svg>
                         </button>
                       </td>
                     </tr>
@@ -378,58 +436,54 @@ const SubmittedApplications = () => {
                                 onClick={() => toggleRowExpansion(application.id)}
                                 className="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50"
                               >
-                                <img
-                                  className={`w-4 h-4 transition-transform ${
-                                    expandedRow === application.id ? 'rotate-180' : ''
-                                  }`}
-                                  alt="Collapse"
-                                  src="/assets/icons/companies/arrow-square-down.svg"
-                                />
+                                <svg className="w-4 h-4 text-gray-600 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                </svg>
                               </button>
                             </div>
                             <div className="w-full h-px bg-gray-200"></div>
                             <div className="flex justify-between gap-[17px]">
                               <div className="flex gap-[17px]">
-                                <button className="flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
-                                  <img
-                                    className="w-4 h-4"
-                                    alt="Approved Icon"
-                                    src="/assets/icons/companies/tick-circle.svg"
-                                  />
+                                <button 
+                                  onClick={showModal}
+                                  className="flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                                >
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                  </svg>
                                   Approve
                                 </button>
-                                <button className="flex items-center gap-1.5 bg-white hover:bg-red-50 text-red-700 px-4 py-2 rounded-lg text-sm font-medium border border-neutral-200">
-                                  <img
-                                    className="w-4 h-4"
-                                    alt="Disapproved Icon"
-                                    src="/assets/icons/companies/close-circle.svg"
-                                  />
+                                <button 
+                                  onClick={showModal}
+                                  className="flex items-center gap-1.5 bg-white hover:bg-red-50 text-red-700 px-4 py-2 rounded-lg text-sm font-medium border border-neutral-200"
+                                >
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                                  </svg>
                                   Disapprove
                                 </button>
                               </div>
                               <div className="flex gap-[17px]">
-                                <button className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium">
-                                  <img
-                                    className="w-4 h-4"
-                                    alt="View"
-                                    src="/assets/icons/companies/eye.svg"
-                                  />
+                                <button 
+                                  onClick={() => router.push('/companies/company-info')}
+                                  className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                                >
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                  </svg>
                                   View
                                 </button>
                                 <button className="flex items-center gap-1.5 border border-neutral-200 text-[#0e9145] px-4 py-2 rounded-lg text-sm font-medium bg-white hover:bg-gray-50">
-                                  <img
-                                    className="w-4 h-4"
-                                    alt="Download"
-                                    src="/assets/icons/companies/document-download.svg"
-                                  />
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                  </svg>
                                   Download
                                 </button>
                                 <button className="flex items-center gap-1.5 text-[#da1e28] px-4 py-2 text-sm font-medium underline hover:bg-red-50 rounded-lg">
-                                  <img
-                                    className="w-5 h-5"
-                                    alt="Delete"
-                                    src="/assets/icons/companies/trash.svg"
-                                  />
+                                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                  </svg>
                                   Delete
                                 </button>
                               </div>

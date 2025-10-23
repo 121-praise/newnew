@@ -65,21 +65,47 @@ const UnpaidInvoices = () => {
   const [dateRangeFilter, setDateRangeFilter] = useState({ from: "", to: "" });
   const router = useRouter();
 
-  const handleTabChange = (value) => {
-    if (value !== activeTab) {
-      setActiveTab(value);
-      const routes = {
-        "all-invoices": "/invoices/all-invoices",
-        "pending-invoices": "/invoices/pending-invoices",
-        "paid-invoices": "/invoices/paid-invoices",
-        "unpaid-invoices": "/invoices/unpaid-invoices",
-        "data-purchase-invoices": "/invoices/data-purchase-invoices"
-      };
-      router.push(routes[value]);
-    }
-  };
+interface TabOption {
+    value: string;
+    label: string;
+}
 
-  const getStatusBadge = (status) => {
+interface Invoice {
+    id: number;
+    sn: string;
+    paymentReference: string;
+    company: string;
+    type: string;
+    amount: string;
+    created: string;
+    approvalDate: string;
+    status: string;
+}
+
+interface DateRangeFilter {
+    from: string;
+    to: string;
+}
+
+const handleTabChange = (value: string) => {
+    if (value !== activeTab) {
+        setActiveTab(value);
+        const routes: Record<string, string> = {
+            "all-invoices": "/invoices/all-invoices",
+            "pending-invoices": "/invoices/pending-invoices",
+            "paid-invoices": "/invoices/paid-invoices",
+            "unpaid-invoices": "/invoices/unpaid-invoices",
+            "data-purchase-invoices": "/invoices/data-purchase-invoices"
+        };
+        router.push(routes[value]);
+    }
+};
+
+  interface StatusBadgeProps {
+    status: string;
+  }
+
+  const getStatusBadge = (status: StatusBadgeProps["status"]): string => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium";
     switch (status) {
       case "Paid":

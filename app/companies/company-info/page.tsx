@@ -31,9 +31,18 @@ const CompanyInfo: React.FC = () => {
     router.push('/companies/company-users');
   };
 
-  const handleTabChange = (tabId: string) => {
+  type TabId =
+    | "company-info"
+    | "shareholders-info"
+    | "directors-info"
+    | "management-team"
+    | "beneficial-owner-info"
+    | "technical-evaluation"
+    | "financial-commercial";
+
+  const handleTabChange = (tabId: TabId) => {
     setActiveTab(tabId);
-    const routes = {
+    const routes: Record<TabId, string> = {
       "company-info": "/companies/company-info",
       "shareholders-info": "/companies/shareholdersinfo",
       "directors-info": "/companies/directorsinfo",
@@ -42,7 +51,7 @@ const CompanyInfo: React.FC = () => {
       "technical-evaluation": "/companies/techevaluation",
       "financial-commercial": "/companies/financialcommercial",
     };
-    router.push(routes[tabId] || "/companies/companyinfo");
+    router.push(routes[tabId]);
   };
 
   return (
@@ -68,7 +77,7 @@ const CompanyInfo: React.FC = () => {
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
+                onClick={() => handleTabChange(tab.id as TabId)}
                 className={`px-4 py-2 rounded-full border text-sm transition-colors [font-family:'Inter',Helvetica] ${
                   activeTab === tab.id
                     ? "bg-[#0e9145] text-white border-[#0e9145]"
@@ -130,7 +139,7 @@ const CompanyInfo: React.FC = () => {
             </div>
             <div>
               <label className="[font-family:'Inter',Helvetica] font-medium text-gray-600 text-sm">
-                Company's Type:
+                Companys Type:
               </label>
               <div className="[font-family:'Inter',Helvetica] font-normal text-gray-900 text-base mt-1">
                 Consortium

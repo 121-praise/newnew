@@ -30,9 +30,18 @@ const TechnicalEvaluation: React.FC = () => {
     { title: "Host Community Development Fund Initiative", action: "View" },
   ];
 
+  type TabId =
+    | "company-info"
+    | "shareholders-info"
+    | "directors-info"
+    | "management-team"
+    | "beneficial-owner-info"
+    | "technical-evaluation"
+    | "financial-commercial";
+
   const handleTabChange = (tabId: string) => {
     // Define routes for each tab
-    const routes = {
+    const routes: Record<TabId, string> = {
       "company-info": "/companies/company-info",
       "shareholders-info": "/companies/shareholdersinfo",
       "directors-info": "/companies/directorsinfo",
@@ -42,7 +51,11 @@ const TechnicalEvaluation: React.FC = () => {
       "financial-commercial": "/companies/financialcommercial",
     };
     // Redirect to the corresponding route
-    router.push(routes[tabId] || "/companies/techevaluation"); // Default to technical-evaluation if tabId is invalid
+    if (tabId in routes) {
+      router.push(routes[tabId as TabId]);
+    } else {
+      router.push("/companies/techevaluation"); // Default to technical-evaluation if tabId is invalid
+    }
   };
 
   const handleBack = () => {

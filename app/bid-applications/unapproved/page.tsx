@@ -95,24 +95,24 @@ const tabOptions = [
 ];
 
 const UnapprovedApplications = () => {
-  const [expandedRow, setExpandedRow] = useState(null);
+  const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("unapproved");
   const [statusFilter, setStatusFilter] = useState("");
   const [blockFilter, setBlockFilter] = useState("");
   const router = useRouter();
 
-  const toggleRowExpansion = (id) => {
+  const toggleRowExpansion = (id: number) => {
     setExpandedRow(expandedRow === id ? null : id);
   };
 
-  const handleTabChange = (value) => {
+  const handleTabChange = (value: string) => {
     if (value !== activeTab) {
       setActiveTab(value);
       router.push(`/bid-applications/${value}`);
     }
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string): string => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium";
     switch (status) {
       case "Approved":
@@ -311,9 +311,12 @@ const UnapprovedApplications = () => {
                         </span>
                       </td>
                       <td className="pr-2.5 py-3">
-                        <span className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer">
+                        <button
+                          onClick={() => router.push('/companies/company-info')}
+                          className="font-normal text-blue-600 text-[15.5px] underline cursor-pointer hover:text-blue-800"
+                        >
                           {application.company}
-                        </span>
+                        </button>
                       </td>
                       <td className="px-2.5 py-3">
                         <span className="font-normal text-[#090a0b] text-[15px]">
@@ -394,7 +397,10 @@ const UnapprovedApplications = () => {
                             </div>
                             <div className="w-full h-px bg-gray-200"></div>
                             <div className="flex justify-end gap-[17px]">
-                              <button className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                              <button
+                                onClick={() => router.push('/companies/company-info')}
+                                className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                              >
                                 <img
                                   className="w-4 h-4"
                                   alt="View"
