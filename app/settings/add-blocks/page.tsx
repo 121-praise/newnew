@@ -1,139 +1,73 @@
 "use client";
-import React, { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import React, { useState } from "react";
+import Link from "next/link";
 
-const AddBlockPage = () => {
-  const router = useRouter();
-  const [formData, setFormData] = useState({
-    blockName: '',
-    blockDescription: '',
-    selectBlockTerrain: '',
-    blockSize: '',
-    blockIsCharterOffshoreOrLeft: ''
-  });
+const AddBlocksPage = () => {
+  const [blocks, setBlocks] = useState([
+    { id: 1, name: "PPL-269", status: "Active" },
+    { id: 2, name: "PPL-270", status: "Inactive" },
+  ]);
 
-  const handleChange = (field, value) => {
-    setFormData({
-      ...formData,
-      [field]: value
-    });
-  };
+  const [newBlock, setNewBlock] = useState({ name: "", status: "" });
 
-  const handleSubmit = () => {
-    console.log('Form submitted:', formData);
-  };
-
-  const handleBack = () => {
-    router.push('/settings/blocks');
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setBlocks([...blocks, { id: blocks.length + 1, ...newBlock }]);
+    setNewBlock({ name: "", status: "" });
   };
 
   return (
-    <div className="flex-1 px-8 py-4 bg-white">
-      {/* Back Button */}
-      <button
-        onClick={handleBack}
-        className="flex items-center gap-2 text-gray-600 mb-6 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Back
-      </button>
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">Add New Block</h1>
+      <form onSubmit={handleSubmit} className="mb-6">
+        <input
+          type="text"
+          value={newBlock.name}
+          onChange={(e) => setNewBlock({ ...newBlock, name: e.target.value })}
+          placeholder="Block Name"
+          className="border p-2 mr-2"
+        />
+        <select
+          value={newBlock.status}
+          onChange={(e) => setNewBlock({ ...newBlock, status: e.target.value })}
+          className="border p-2"
+        >
+          <option value="">Select Status</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+        <button type="submit" className="ml-2 bg-green-600 text-white p-2 rounded">
+          Add Block
+        </button>
+      </form>
 
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">Add New Block</h2>
-
-      {/* Form */}
-      <div className="bg-white rounded-lg border border-gray-200 p-6 shadow-sm">
-        {/* First Row - Block Name, Block Description, Select Block Terrain */}
-        <div className="grid grid-cols-3 gap-4 mb-6">
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Block Name<span className="text-red-600">*</span>
-            </label>
-            <input
-              type="text"
-              placeholder="Enter Block Name"
-              value={formData.blockName}
-              onChange={(e) => handleChange('blockName', e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0e9145] focus:border-transparent"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Block Description<span className="text-red-600">*</span>
-            </label>
-            <input
-              type="text"
-              placeholder="Enter Description"
-              value={formData.blockDescription}
-              onChange={(e) => handleChange('blockDescription', e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0e9145] focus:border-transparent"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Select Block Terrain<span className="text-red-600">*</span>
-            </label>
-            <select
-              value={formData.selectBlockTerrain}
-              onChange={(e) => handleChange('selectBlockTerrain', e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0e9145] focus:border-transparent bg-white"
-            >
-              <option value="">Select Block Terrain</option>
-              <option value="onshore">Onshore</option>
-              <option value="offshore">Offshore</option>
-              <option value="deepwater">Deepwater</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Second Row - Block Size, Block is a Charter Offshore or Left */}
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Block Size<span className="text-red-600">*</span>
-            </label>
-            <select
-              value={formData.blockSize}
-              onChange={(e) => handleChange('blockSize', e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0e9145] focus:border-transparent bg-white"
-            >
-              <option value="">Select Block Size</option>
-              <option value="small">Small</option>
-              <option value="medium">Medium</option>
-              <option value="large">Large</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
-              Block is a Charter (Offshore or Left)<span className="text-red-600">*</span>
-            </label>
-            <select
-              value={formData.blockIsCharterOffshoreOrLeft}
-              onChange={(e) => handleChange('blockIsCharterOffshoreOrLeft', e.target.value)}
-              className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0e9145] focus:border-transparent bg-white"
-            >
-              <option value="">Yes</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Submit Button */}
-        <div className="flex justify-end">
-          <button
-            onClick={handleSubmit}
-            className="bg-[#0e9145] text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#0e9145]/90 transition-colors"
-          >
-            Submit
-          </button>
-        </div>
-      </div>
+      <table className="w-full border-collapse">
+        <thead>
+          <tr className="bg-gray-200">
+            <th className="border p-2">ID</th>
+            <th className="border p-2">Name</th>
+            <th className="border p-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {blocks.map((block) => (
+            <tr key={block.id} className="border">
+              <td className="border p-2">{block.id}</td>
+              <td className="border p-2">
+                <Link 
+                  href={`/blocks/${block.name}`}
+                  className="text-blue-600 underline"
+                >
+                  {block.name}
+                </Link>
+              </td>
+              <td className="border p-2">{block.status}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };
 
-export default AddBlockPage;
+export default AddBlocksPage;

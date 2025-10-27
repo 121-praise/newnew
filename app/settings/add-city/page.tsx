@@ -4,12 +4,7 @@ import Image from 'next/image';
 import { Trash2, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-interface AddCityPageProps {
-  cityHeaderIcon?: React.ReactNode; // Prop for custom icon in City header
-  actionHeaderIcon?: React.ReactNode; // Prop for custom icon in Action header
-}
-
-const AddCityPage: React.FC<AddCityPageProps> = ({ cityHeaderIcon, actionHeaderIcon }) => {
+const AddCityPage = () => {
   const [cities] = useState([
     { id: 1, name: 'George' },
     { id: 2, name: 'George' },
@@ -55,29 +50,25 @@ const AddCityPage: React.FC<AddCityPageProps> = ({ cityHeaderIcon, actionHeaderI
               <th className="text-white font-semibold text-sm pl-4 pr-2.5 py-3 text-left">
                 <div className="flex items-center gap-1.5">
                   City
-                  {cityHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevrons-up-down.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  <Image
+                    src="/assets/icons/companies/chevrons-up-down.svg"
+                    alt="Sort"
+                    width={13.3}
+                    height={13.3}
+                    className="w-[13.3px] h-[13.3px]"
+                  />
                 </div>
               </th>
               <th className="text-white font-semibold text-sm w-20 pl-6 pr-2.5 py-3 text-left">
                 <div className="flex items-center gap-1.5">
                   Action
-                  {actionHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevrons-up-down.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  <Image
+                    src="/assets/icons/companies/chevrons-up-down.svg"
+                    alt="Sort"
+                    width={13.3}
+                    height={13.3}
+                    className="w-[13.3px] h-[13.3px]"
+                  />
                 </div>
               </th>
             </tr>

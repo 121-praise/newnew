@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from "next/image";
 
 const ManageRolePage = () => {
   const [firstName, setFirstName] = useState('');
@@ -64,10 +65,12 @@ const ManageRolePage = () => {
               }`}
             >
               {assigned && (
-                <img
+                <Image
                   src="/assets/icons/companies/green-tick.svg"
                   alt="Assigned"
                   className="w-3 h-3"
+                  width={12}
+                  height={12}
                 />
               )}
             </div>

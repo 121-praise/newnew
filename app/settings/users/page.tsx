@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from "next/image";
 
 const UsersManagementPage = () => {
   const [users] = useState([
@@ -38,7 +39,7 @@ const UsersManagementPage = () => {
   };
 
   const handleTabClick = (tabId: string) => {
-    const routes = {
+        const routes: { [key: string]: string } = {
       'countries': '/settings',
       'category': '/settings/category',
       'schedules': '/settings/schedules',
@@ -89,25 +90,25 @@ const UsersManagementPage = () => {
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Name
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Email
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Phone Number
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Action
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
             </tr>
@@ -122,11 +123,11 @@ const UsersManagementPage = () => {
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
                     <button onClick={handleManageRoles} className="text-[#0e9145] text-sm font-medium underline flex items-center gap-1.5">
-                      <img src="/assets/icons/companies/edit-2.svg" alt="Manage Roles" className="w-4 h-4" />
+                      <Image src="/assets/icons/companies/edit-2.svg" alt="Manage Roles" className="w-4 h-4" width={16} height={16} />
                       Manage Roles
                     </button>
                     <button onClick={handleUpdateStaff} className="text-[#0e9145] text-sm font-medium underline flex items-center gap-1.5">
-                      <img src="/assets/icons/companies/green-edit.svg" alt="Update Staff" className="w-4 h-4" />
+                      <Image src="/assets/icons/companies/green-edit.svg" alt="Update Staff" className="w-4 h-4" width={16} height={16} />
                       Update Staff
                     </button>
                   </div>

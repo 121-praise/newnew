@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Table";
 import Image from "next/image";
 
 const ManagementTeam: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("management-team");
+  const [activeTab] = useState("management-team");
   const router = useRouter();
 
   const tabs = [
@@ -259,7 +259,7 @@ const ManagementTeam: React.FC = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {managementTeam.map((member, index) => (
+                      {managementTeam.map((member) => (
                         <TableRow key={member.id} className="border-b-[1.11px] border-[#d2d6db]">
                           <TableCell className="pl-4 pr-2.5 py-3.5">
                             <span className="[font-family:'Inter',Helvetica] font-normal text-[#090a0b] text-[15.5px]">

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Calendar, Download } from "lucide-react";
+import Image from "next/image";
 
 const dataPurchaseInvoicesData = [
   {
@@ -220,80 +221,96 @@ const getStatusBadge = (status: StatusBadgeProps["status"]): string => {
                   <th className="text-white font-semibold text-sm w-[180px] pl-4 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Payment Reference
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[130px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Company
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[80px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Block
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[100px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Data Source
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[80px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Amount
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[120px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Payment Date
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[120px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Approval Date
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[80px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Status
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>

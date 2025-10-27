@@ -32,6 +32,7 @@ import {
   Trash2Icon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 const companyData = [
   {
@@ -164,10 +165,12 @@ export default function DashboardHome() {
             All Companies
           </h1>
           <Button className="h-auto bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-5 py-3 gap-1">
-            <img
+            <Image
               className="w-5 h-5"
               alt="Export"
               src="/assets/icons/companies/export.svg"
+              width={20}
+              height={20}
             />
             Export
           </Button>
@@ -181,10 +184,12 @@ export default function DashboardHome() {
                 className="pl-3.5 pr-12 py-2.5 bg-white border-[#cfd4dc] shadow-[0px_1px_2px_#1018280d] [font-family:'Inter',Helvetica] font-normal text-[#667084] text-base"
               />
               <div className="absolute right-3.5 top-1/2 transform -translate-y-1/2 flex items-center gap-2 text-black">
-                <img
+                <Image
                   className="w-5 h-5 text-[#667084]"
                   alt="Search"
                   src="/assets/icons/companies/search.svg"
+                  width={20}
+                  height={20}
                 />
                 search
               </div>
@@ -198,11 +203,7 @@ export default function DashboardHome() {
                   placeholder="From"
                   className="pl-3.5 pr-12 py-2.5 bg-white border-[#cfd4dc] shadow-shadow-xs [font-family:'Inter',Helvetica] font-normal text-gray-500 text-sm"
                 />
-                <img
-                  className="absolute right-3.5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500"
-                  alt="Calendar"
-                  src="/assets/icons/companies/calender.svg"
-                />
+                <CalendarIcon className="absolute right-3.5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500" />
               </div>
             </div>
             <div className="flex-1">
@@ -211,11 +212,7 @@ export default function DashboardHome() {
                   placeholder="To"
                   className="pl-3.5 pr-12 py-2.5 bg-white border-[#cfd4dc] shadow-shadow-xs [font-family:'Inter',Helvetica] font-normal text-gray-500 text-sm"
                 />
-                <img
-                  className="absolute right-3.5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500"
-                  alt="Calendar"
-                  src="/assets/icons/companies/calender.svg"
-                />
+                <CalendarIcon className="absolute right-3.5 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-500" />
               </div>
             </div>
           </div>
@@ -290,60 +287,72 @@ export default function DashboardHome() {
                   <TableHead className="text-white font-semibold text-sm w-[201px] pl-4 pr-2.5">
                     <div className="flex items-center gap-1.5">
                       Names
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </TableHead>
                   <TableHead className="text-white font-semibold text-sm w-[98px] pr-2.5">
                     <div className="flex items-center gap-1.5">
                       Type
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </TableHead>
                   <TableHead className="text-white font-semibold text-sm w-[131px] pr-2.5">
                     <div className="flex items-center gap-1.5">
                       RC Number
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </TableHead>
                   <TableHead className="text-white font-semibold text-sm w-[166px] pr-2.5">
                     <div className="flex items-center gap-1.5">
                       Email
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </TableHead>
                   <TableHead className="text-white font-semibold text-sm w-24 pr-2.5">
                     <div className="flex items-center gap-1.5">
                       Status
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </TableHead>
                   <TableHead className="text-white font-semibold text-sm w-[135px] pr-2.5">
                     <div className="flex items-center gap-1.5">
                       Action
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </TableHead>
@@ -392,7 +401,7 @@ export default function DashboardHome() {
                       </TableCell>
                       <TableCell className="px-2.5 py-3.5">
                         <div className="flex items-center gap-3">
-                          <img
+                          <Image
                             className="w-5 h-5"
                             alt="Toggle"
                             src={
@@ -400,6 +409,8 @@ export default function DashboardHome() {
                                 ? "/assets/icons/companies/toggle-on-circle.svg"
                                 : "/assets/icons/companies/vector.svg"
                             }
+                            width={20}
+                            height={20}
                           />
                           <span className="[font-family:'Roboto',Helvetica] font-normal text-black text-sm">
                             {company.action ? "True" : "False"}
@@ -412,10 +423,12 @@ export default function DashboardHome() {
                             onClick={() => toggleRowExpansion(company.id)}
                             className="p-0 border-0 bg-transparent"
                           >
-                            <img
+                            <Image
                               className="w-6 h-6"
                               alt="Expand"
                               src="/assets/icons/companies/arrow-square-down.svg"
+                              width={24}
+                              height={24}
                             />
                           </CollapsibleTrigger>
                         </Collapsible>
@@ -463,49 +476,41 @@ export default function DashboardHome() {
                                 <br />
                                 {company.details.website}
                               </div>
-                              <img
+                              <Image
                                 className="w-6 h-6"
                                 alt="Collapse"
                                 src="/assets/icons/companies/arrow-square-down.svg"
+                                width={24}
+                                height={24}
                               />
                             </div>
-                            <img
+                            <Image
                               className="w-full h-px object-cover"
                               alt="Divider"
                               src="/line-4.svg"
+                              width={1}
+                              height={1}
                             />
                             <div className="flex justify-end gap-[17px]">
                               <Button 
                                 onClick={handleViewCompany}
                                 className="h-auto bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-3 py-1.5 gap-0.5"
                               >
-                                <img
-                                  className="w-4 h-4"
-                                  alt="View"
-                                  src="/assets/icons/companies/eye.svg"
-                                />
+                                <EyeIcon className="w-4 h-4 text-white" />
                                 View
                               </Button>
                               <Button
                                 variant="outline"
                                 className="h-auto border-neutral-200 text-[#0e9145] px-3 py-1.5 gap-0.5"
                               >
-                                <img
-                                  className="w-4 h-4"
-                                  alt="Download"
-                                  src="/assets/icons/companies/document-download.svg"
-                                />
+                                <DownloadIcon className="w-4 h-4 text-[#0e9145]" />
                                 Download
                               </Button>
                               <Button
                                 variant="ghost"
                                 className="h-auto text-[#da1e28] px-3 py-1.5 gap-0.5 underline"
                               >
-                                <img
-                                  className="w-5 h-5"
-                                  alt="Delete"
-                                  src="/assets/icons/companies/trash.svg"
-                                />
+                                <Trash2Icon className="w-5 h-5 text-[#da1e28]" />
                                 Delete
                               </Button>
                             </div>

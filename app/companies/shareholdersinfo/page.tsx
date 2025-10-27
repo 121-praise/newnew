@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent } from "@/components/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/Table";
 import Image from "next/image";
 
 const ShareholdersInfo: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("shareholders-info");
+  const [activeTab] = useState("shareholders-info");
   const router = useRouter();
 
   const tabs = [
@@ -281,7 +281,7 @@ const ShareholdersInfo: React.FC = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {shareholders.map((shareholder, index) => (
+                      {shareholders.map((shareholder) => (
                         <TableRow key={shareholder.id} className="border-b-[1.11px] border-[#d2d6db]">
                           <TableCell className="pl-4 pr-2.5 py-3.5">
                             <span className="[font-family:'Inter',Helvetica] font-normal text-[#090a0b] text-[15.5px]">

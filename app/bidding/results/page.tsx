@@ -1,18 +1,16 @@
 "use client";
 import React, { useState } from 'react';
-import { X, Search, ChevronDown, Minus, Plus, Grid, FileText, BarChart3, Home, Settings, HelpCircle, Printer } from 'lucide-react';
+import { Search, ChevronDown, Minus, Plus, Printer } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { Modal } from 'antd';
 
 const BiddingResults = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const [bidIteration, setBidIteration] = useState(1);
   const [searchTerm, setSearchTerm] = useState('');
-  const [expandedBlocks, setExpandedBlocks] = useState([]);
-  const [selectedBlock, setSelectedBlock] = useState(null);
+  const [selectedBlock, setSelectedBlock] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const incrementIteration = () => {
@@ -23,15 +21,9 @@ const BiddingResults = () => {
     setBidIteration(prev => Math.max(1, prev - 1));
   };
 
-  const toggleBlock = (index) => {
-    setExpandedBlocks(prev => 
-      prev.includes(index) 
-        ? prev.filter(i => i !== index)
-        : [...prev, index]
-    );
-  };
+  
 
-  const handleBlockClick = (block) => {
+  const handleBlockClick = (block: string) => {
     setSelectedBlock(block);
   };
 

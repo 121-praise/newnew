@@ -26,7 +26,7 @@ const CountriesPage = () => {
   ];
 
   const handleTabClick = (tabId: string) => {
-    const routes = {
+        const routes: { [key: string]: string } = {
       'countries': '/settings',
       'faq': '/settings/category',
       'schedules': '/settings/schedules',

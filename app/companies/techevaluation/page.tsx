@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const TechnicalEvaluation: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("technical-evaluation");
+  const [activeTab] = useState("technical-evaluation");
   const router = useRouter();
 
   const tabs = [

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Image from "next/image";
 
 const PrequalifiedUsersPage = () => {
   const [users] = useState([
@@ -31,7 +32,7 @@ const PrequalifiedUsersPage = () => {
   const router = useRouter();
 
   const handleTabClick = (tabId: string) => {
-    const routes = {
+        const routes: { [key: string]: string } = {
       'countries': '/settings',
       'category': '/settings/category',
       'schedules': '/settings/schedules',
@@ -75,31 +76,31 @@ const PrequalifiedUsersPage = () => {
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Names
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Type
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   RC Number
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Email
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Status
-                  <img src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" />
+                  <Image src="/assets/icons/companies/chevrons-up-down.svg" alt="Sort" className="w-3 h-3" width={12} height={12} />
                 </div>
               </th>
             </tr>

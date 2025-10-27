@@ -50,7 +50,7 @@ const FAQCategoryPage = () => {
   };
 
   const handleTabClick = (tabId: string) => {
-    const routes = {
+        const routes: { [key: string]: string } = {
       'countries': '/settings',
       'category': '/settings/category',
       'schedules': '/settings/schedules',

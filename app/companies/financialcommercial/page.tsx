@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 
 const TechnicalEvaluation: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("financial-commercial");
+  const [activeTab] = useState("financial-commercial");
   const router = useRouter();
 
   const tabs = [

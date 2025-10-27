@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Calendar, Download } from "lucide-react";
+import Image from "next/image";
 
 const pendingInvoicesData = [
   {
@@ -195,70 +196,84 @@ const PendingInvoices = () => {
                   <th className="text-white font-semibold text-sm w-[180px] pl-4 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Payment Reference
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[130px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Company
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[120px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Type
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Amount
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Created
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Approval Date
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-24 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Status
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>

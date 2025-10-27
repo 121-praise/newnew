@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search, Calendar, Filter } from "lucide-react";
+import Image from "next/image";
 
 const bidApplicationsData = [
   {
@@ -225,70 +226,84 @@ const CancelledApplications = () => {
                   <th className="text-white font-semibold text-sm w-[180px] pl-4 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Application ID
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[130px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Company
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[120px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Block Name
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Date Created
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[140px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Date Submitted
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-24 pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Status
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
                   <th className="text-white font-semibold text-sm w-[100px] pr-2.5 py-3 text-left">
                     <div className="flex items-center gap-1.5">
                       Action
-                      <img
+                      <Image
                         className="w-[13.3px] h-[13.3px]"
                         alt="Sort"
                         src="/assets/icons/companies/chevrons-up-down.svg"
+                        width={13.3}
+                        height={13.3}
                       />
                     </div>
                   </th>
@@ -341,12 +356,14 @@ const CancelledApplications = () => {
                           onClick={() => toggleRowExpansion(application.id)}
                           className="flex items-center justify-center hover:bg-gray-50"
                         >
-                          <img
+                          <Image
                             className={`w-5 h-5 transition-transform ${
                               expandedRow === application.id ? 'rotate-180' : ''
                             }`}
                             alt="Toggle"
                             src="/assets/icons/companies/arrow-square-down.svg"
+                            width={20}
+                            height={20}
                           />
                         </button>
                       </td>
@@ -384,12 +401,14 @@ const CancelledApplications = () => {
                                 onClick={() => toggleRowExpansion(application.id)}
                                 className="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50"
                               >
-                                <img
+                                <Image
                                   className={`w-4 h-4 transition-transform ${
                                     expandedRow === application.id ? 'rotate-180' : ''
                                   }`}
                                   alt="Collapse"
                                   src="/assets/icons/companies/arrow-square-down.svg"
+                                  width={16}
+                                  height={16}
                                 />
                               </button>
                             </div>
@@ -399,26 +418,32 @@ const CancelledApplications = () => {
                                 onClick={() => router.push('/companies/company-info')}
                                 className="flex items-center gap-1.5 bg-[#0e9145] hover:bg-[#0e9145]/90 text-white px-4 py-2 rounded-lg text-sm font-medium"
                               >
-                                <img
+                                <Image
                                   className="w-4 h-4"
                                   alt="View"
                                   src="/assets/icons/companies/eye.svg"
+                                  width={16}
+                                  height={16}
                                 />
                                 View
                               </button>
                               <button className="flex items-center gap-1.5 border border-neutral-200 text-[#0e9145] px-4 py-2 rounded-lg text-sm font-medium bg-white hover:bg-gray-50">
-                                <img
+                                <Image
                                   className="w-4 h-4"
                                   alt="Download"
                                   src="/assets/icons/companies/document-download.svg"
+                                  width={16}
+                                  height={16}
                                 />
                                 Download
                               </button>
                               <button className="flex items-center gap-1.5 text-[#da1e28] px-4 py-2 text-sm font-medium underline hover:bg-red-50 rounded-lg">
-                                <img
+                                <Image
                                   className="w-5 h-5"
                                   alt="Delete"
                                   src="/assets/icons/companies/trash.svg"
+                                  width={20}
+                                  height={20}
                                 />
                                 Delete
                               </button>

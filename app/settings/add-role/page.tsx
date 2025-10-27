@@ -1,10 +1,10 @@
 "use client";
 import React, { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+
+type AccessKeys = 'approveRequest' | 'adminBid' | 'bidRounds' | 'modifyBasis' | 'modifyTeams' | 'viewCompanies' | 'viewApplications' | 'viewInvoices';
 
 const ManageRolePage = () => {
-  const router = useRouter();
   const [roleName, setRoleName] = useState('');
   const [selectedAccess, setSelectedAccess] = useState({
     approveRequest: false,
@@ -17,7 +17,7 @@ const ManageRolePage = () => {
     viewInvoices: false
   });
 
-  const handleCheckboxChange = (field) => {
+  const handleCheckboxChange = (field: AccessKeys) => {
     setSelectedAccess({
       ...selectedAccess,
       [field]: !selectedAccess[field]
@@ -25,12 +25,13 @@ const ManageRolePage = () => {
   };
 
   const handleSubmit = () => {
-    console.log('Role Name:', roleName);
-    console.log('Selected Access:', selectedAccess);
+    // TODO: Implement submit logic
+    // Role Name: roleName
+    // Selected Access: selectedAccess
   };
 
   const handleBack = () => {
-    router.push('/settings/roles');
+    // TODO: Navigate back to /settings/roles
   };
 
   return (

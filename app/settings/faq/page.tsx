@@ -1,48 +1,58 @@
 "use client";
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { Plus, ChevronDown, ArrowLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import React, { useState } from "react";
+import Image from "next/image";
+import { Plus, ArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
 
-interface FAQQuestionsPageProps {
-  snHeaderIcon?: React.ReactNode;
-  questionHeaderIcon?: React.ReactNode;
-  actionHeaderIcon?: React.ReactNode;
-}
+// Removed import of PageProps since it's not needed
 
-const FAQQuestionsPage: React.FC<FAQQuestionsPageProps> = ({ snHeaderIcon, questionHeaderIcon, actionHeaderIcon }) => {
+const FAQQuestionsPage: React.FC = () => {
   const [questions] = useState([
-    { id: 1, text: 'What are the broad objectives of the 2025 licensing round?' },
-    { id: 2, text: 'What type of license will be awarded to the winners of this licensing round?' },
-    { id: 3, text: 'What are the blocks on offer?' },
-    { id: 4, text: 'What are the processes involved in this licensing round?' },
-    { id: 5, text: 'What are the timeline (start to finish) of the licensing round process?' },
-    { id: 6, text: 'Who is eligible to bid for a petroleum prospecting licence?' },
-    { id: 7, text: 'Who is ineligible or disqualified from participating in the licensing round?' },
-    { id: 8, text: 'What are the mandatory documents applicants must possess?' },
-    { id: 9, text: 'What should an applicant consider before deciding to participate in this licensing round?' },
-    { id: 10, text: 'How will technical competence be measured?' },
-    { id: 11, text: 'What are the requirements in proving financial capability?' },
-    { id: 12, text: 'What is the maximum number of blocks that an applicant can bid for?' },
-    { id: 13, text: 'Can an applicant request for refund of his bid registration fee?' },
-    { id: 14, text: 'Can an applicant request for an opportunity to upload additional information on the website after the portal is closed?' },
-    { id: 15, text: 'Can the signature bonus be paid in mors' }
+    { id: 1, text: "What are the broad objectives of the 2025 licensing round?" },
+    { id: 2, text: "What type of license will be awarded to the winners of this licensing round?" },
+    { id: 3, text: "What are the blocks on offer?" },
+    { id: 4, text: "What are the processes involved in this licensing round?" },
+    { id: 5, text: "What are the timeline (start to finish) of the licensing round process?" },
+    { id: 6, text: "Who is eligible to bid for a petroleum prospecting licence?" },
+    { id: 7, text: "Who is ineligible or disqualified from participating in the licensing round?" },
+    { id: 8, text: "What are the mandatory documents applicants must possess?" },
+    { id: 9, text: "What should an applicant consider before deciding to participate in this licensing round?" },
+    { id: 10, text: "How will technical competence be measured?" },
+    { id: 11, text: "What are the requirements in proving financial capability?" },
+    { id: 12, text: "What is the maximum number of blocks that an applicant can bid for?" },
+    { id: 13, text: "Can an applicant request for refund of his bid registration fee?" },
+    { id: 14, text: "Can an applicant request for an opportunity to upload additional information on the website after the portal is closed?" },
+    { id: 15, text: "Can the signature bonus be paid in mors?" },
   ]);
 
   const router = useRouter();
 
   const handleBack = () => {
-    router.push('/settings/category');
+    router.push("/settings/category");
   };
 
   const handleAddFAQ = () => {
-    router.push('/settings/add-faq');
+    router.push("/settings/add-faq");
   };
+
+  // Default sort icon
+  const defaultSortIcon = (
+    <Image
+      src="/assets/icons/companies/chevrons-up-down.svg"
+      alt="Sort"
+      width={13.3}
+      height={13.3}
+      className="w-[13.3px] h-[13.3px]"
+    />
+  );
 
   return (
     <div className="flex-1 px-8 py-6 bg-white">
       {/* Back Button */}
-      <button onClick={handleBack} className="flex items-center gap-2 text-gray-600 mb-6 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors">
+      <button
+        onClick={handleBack}
+        className="flex items-center gap-2 text-gray-600 mb-6 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-100 transition-colors"
+      >
         <ArrowLeft className="w-4 h-4" />
         Back
       </button>
@@ -50,7 +60,10 @@ const FAQQuestionsPage: React.FC<FAQQuestionsPageProps> = ({ snHeaderIcon, quest
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Frequently Asked Questions</h2>
-        <button onClick={handleAddFAQ} className="bg-[#0e9145] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#0e9145]/90 transition-colors flex items-center gap-2">
+        <button
+          onClick={handleAddFAQ}
+          className="bg-[#0e9145] text-white px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-[#0e9145]/90 transition-colors flex items-center gap-2"
+        >
           <Plus className="w-4 h-4" />
           Add FAQ
         </button>
@@ -64,43 +77,19 @@ const FAQQuestionsPage: React.FC<FAQQuestionsPageProps> = ({ snHeaderIcon, quest
               <th className="px-6 py-3.5 text-left text-sm font-semibold w-20">
                 <div className="flex items-center gap-2">
                   SN
-                  {snHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevrons-up-down.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  {defaultSortIcon}
                 </div>
               </th>
               <th className="px-6 py-3.5 text-left text-sm font-semibold">
                 <div className="flex items-center gap-2">
                   Question
-                  {questionHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevrons-up-down.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  {defaultSortIcon}
                 </div>
               </th>
               <th className="px-6 py-3.5 text-right text-sm font-semibold w-64">
                 <div className="flex items-center justify-end gap-2">
                   Action
-                  {actionHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevrons-up-down.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  {defaultSortIcon}
                 </div>
               </th>
             </tr>

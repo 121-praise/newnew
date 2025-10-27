@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const Bidding: React.FC = () => {
   const [activeTab, setActiveTab] = useState('bidding');
@@ -154,30 +155,36 @@ const Bidding: React.FC = () => {
                 <th className="text-left text-white font-semibold text-sm px-6 py-3">
                   <div className="flex items-center gap-2">
                     Application Ref No
-                    <img
+                    <Image
                       className="w-[13.3px] h-[13.3px]"
                       alt="Sort"
                       src="/assets/icons/companies/chevrons-up-down.svg"
+                      width={13.3}
+                      height={13.3}
                     />
                   </div>
                 </th>
                 <th className="text-left text-white font-semibold text-sm px-6 py-3">
                   <div className="flex items-center gap-2">
                     Company Name
-                    <img
+                    <Image
                       className="w-[13.3px] h-[13.3px]"
                       alt="Sort"
                       src="/assets/icons/companies/chevrons-up-down.svg"
+                      width={13.3}
+                      height={13.3}
                     />
                   </div>
                 </th>
                 <th className="text-left text-white font-semibold text-sm px-6 py-3">
                   <div className="flex items-center gap-2">
                     Block
-                    <img
+                    <Image
                       className="w-[13.3px] h-[13.3px]"
                       alt="Sort"
                       src="/assets/icons/companies/chevrons-up-down.svg"
+                      width={13.3}
+                      height={13.3}
                     />
                   </div>
                 </th>

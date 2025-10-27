@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, Calendar, Filter } from "lucide-react";
+import { Search, Calendar } from "lucide-react";
 import { Modal } from "antd";
 import Image from "next/image";
 
@@ -96,7 +96,7 @@ const tabOptions = [
 ];
 
 const SubmittedApplications = () => {
-  const [expandedRow, setExpandedRow] = useState(null);
+  const [expandedRow, setExpandedRow] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("submitted");
   const [statusFilter, setStatusFilter] = useState("");
   const [blockFilter, setBlockFilter] = useState("");
@@ -118,18 +118,18 @@ const SubmittedApplications = () => {
     setComment("");
   };
 
-  const toggleRowExpansion = (id) => {
+  const toggleRowExpansion = (id: number) => {
     setExpandedRow(expandedRow === id ? null : id);
   };
 
-  const handleTabChange = (value) => {
+  const handleTabChange = (value: string) => {
     if (value !== activeTab) {
       setActiveTab(value);
       router.push(`/bid-applications/${value}`);
     }
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     const baseClasses = "px-2 py-1 rounded-lg text-xs font-medium ";
     switch (status) {
       case "Approved":

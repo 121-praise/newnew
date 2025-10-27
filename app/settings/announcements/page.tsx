@@ -27,7 +27,7 @@ const AnnouncementPage = () => {
   const router = useRouter();
 
   const handleTabClick = (tabId: string) => {
-    const routes = {
+    const routes: { [key: string]: string } = {
       'countries': '/settings',
       'faq': '/settings/faq',
       'schedules': '/settings/schedules',
@@ -98,7 +98,7 @@ const AnnouncementPage = () => {
                   height={12}
                   className="w-3 h-3 mr-3"
                 />
-                <span className="font-medium text-gray-800 text-semibold [font-family:'Inter',Helvetica]">
+                <span className="font-medium text-gray-800 text-semibold font-[family-name:var(--font-inter)]">
                   All registered companies
                 </span>
               </div>
@@ -113,7 +113,7 @@ const AnnouncementPage = () => {
                       height={12}
                       className="w-3 h-3 mr-3"
                     />
-                    <span className="text-semibold [font-family:'Inter',Helvetica]">
+                    <span className="text-semibold font-[family-name:var(--font-inter)]">
                       {announcement.title}
                     </span>
                   </div>
@@ -133,7 +133,7 @@ const AnnouncementPage = () => {
             <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
               <p>
                 The 2024 Licensing Round represents an opportunity for both domestic and international 
-                stakeholders to engage in the exploration and development of Nigeria's hydrocarbon 
+                stakeholders to engage in the exploration and development of Nigerias hydrocarbon 
                 resources. Unlike the Awardship of NUPRC, this licensing round prioritises transparency 
                 and competitiveness in the allocation of exploration blocks.
               </p>
@@ -159,7 +159,7 @@ const AnnouncementPage = () => {
                 committed to ensuring that exploration activities are conducted in a manner that minimises 
                 carbon emissions and mitigates environmental impact. By incorporating ESG criteria into the 
                 licensing process, stakeholders can contribute to sustainable development while harnessing 
-                Nigeria's energy potential.
+                Nigerias energy potential.
               </p>
             </div>
           </div>

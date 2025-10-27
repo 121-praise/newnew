@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import Image from "next/image";
 
 const BeneficialOwnerInfo: React.FC = () => {
-  const [activeTab, setActiveTab] = useState("beneficial-owner-info");
+  const [activeTab] = useState("beneficial-owner-info");
   const router = useRouter();
 
   const tabs = [
@@ -246,7 +246,7 @@ const BeneficialOwnerInfo: React.FC = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {beneficialOwners.map((owner, index) => (
+                      {beneficialOwners.map((owner) => (
                         <TableRow key={owner.id} className="border-b-[1.11px] border-[#d2d6db]">
                           <TableCell className="pl-4 pr-2.5 py-3.5">
                             <span className="[font-family:'Inter',Helvetica] font-normal text-[#090a0b] text-[15.5px]">

@@ -97,7 +97,7 @@ const AddNewQuestionForm = () => {
               onChange={(e) => setOrder(e.target.value)}
               className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
             >
-              <option value="">Choose Block's Portal</option>
+              <option value="">Choose Blocks Portal</option>
               <option value="1">Block 1</option>
               <option value="2">Block 2</option>
               <option value="3">Block 3</option>

@@ -4,12 +4,7 @@ import Image from 'next/image';
 import { Plus, Trash2, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
-interface AddStatePageProps {
-  stateHeaderIcon?: React.ReactNode; // Prop for custom icon in States header
-  actionHeaderIcon?: React.ReactNode; // Prop for custom icon in Action header
-}
-
-const AddStatePage: React.FC<AddStatePageProps> = ({ stateHeaderIcon, actionHeaderIcon }) => {
+const AddStatePage = () => {
   const [states] = useState([
     { id: 1, name: 'Atlanta' },
     { id: 2, name: 'Atlanta' },
@@ -51,33 +46,29 @@ const AddStatePage: React.FC<AddStatePageProps> = ({ stateHeaderIcon, actionHead
         <table className="w-full">
           <thead>
             <tr className="bg-[#0e9145] border-b border-gray-200">
-              <th className="px-6 py-3.5 text-left text-sm font-semibold w-20">SN</th>
-              <th className="px-6 py-3.5 text-left text-sm font-semibold">
+              <th className="px-6 py-3.5 text-left text-sm font-semibold text-white w-20">SN</th>
+              <th className="px-6 py-3.5 text-left text-sm font-semibold text-white">
                 <div className="flex items-center gap-2">
                   States
-                  {stateHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevron-right.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  <Image
+                    src="/assets/icons/companies/chevron-right.svg"
+                    alt="Sort"
+                    width={13.3}
+                    height={13.3}
+                    className="w-[13.3px] h-[13.3px]"
+                  />
                 </div>
               </th>
-              <th className="px-6 py-3.5 text-right text-sm font-semibold w-64">
+              <th className="px-6 py-3.5 text-right text-sm font-semibold text-white w-64">
                 <div className="flex items-center justify-end gap-2">
                   Action
-                  {actionHeaderIcon || (
-                    <Image
-                      src="/assets/icons/companies/chevron-right.svg"
-                      alt="Sort"
-                      width={13.3}
-                      height={13.3}
-                      className="w-[13.3px] h-[13.3px]"
-                    />
-                  )}
+                  <Image
+                    src="/assets/icons/companies/chevron-right.svg"
+                    alt="Sort"
+                    width={13.3}
+                    height={13.3}
+                    className="w-[13.3px] h-[13.3px]"
+                  />
                 </div>
               </th>
             </tr>

@@ -1,7 +1,9 @@
 "use client";
+
 import React from "react";
 import { Calendar, ChevronDown } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
+import Image from "next/image";
 
 function DashboardHome() {
   const statsData = [
@@ -64,7 +66,7 @@ function DashboardHome() {
         <div className="grid grid-cols-5 gap-4 mb-4">
           {statsData.map((stat, index) => (
             <div key={index} className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-              <img
+              <Image
                 src={stat.iconPath}
                 alt={stat.label}
                 width={40}

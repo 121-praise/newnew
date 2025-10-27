@@ -211,7 +211,7 @@ const CompanyUsers: React.FC = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {users.map((user, index) => (
+                {users.map((user) => (
                   <React.Fragment key={user.id}>
                     <TableRow className="border-b-[1.11px] border-[#d2d6db]">
                       <TableCell className="pl-4 pr-2.5 py-1.5">

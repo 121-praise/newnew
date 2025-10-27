@@ -7,6 +7,7 @@ import { persistor, store } from "@/store/store";
 import { PersistGate } from "redux-persist/integration/react";
 import { Provider } from "react-redux";
 import { Button } from "@/components/button";
+import Image from "next/image";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -73,10 +74,12 @@ const LayoutContent = ({ children }: RootLayoutProps): JSX.Element => {
         <nav className="flex flex-col h-screen w-[270px] items-start justify-between px-6 py-3 bg-[#135e35]">
           <div className="flex flex-col items-start gap-8 w-full">
             <div className="inline-flex items-center justify-center gap-4">
-              <img
+              <Image
                 className="w-[57px] h-[57px] object-cover"
                 alt="logo"
                 src="/assets/icons/companies/NUPRC-logo.svg"
+                width={57}
+                height={57}
               />
               <div className="[font-family:'Inter',Helvetica] font-normal text-transparent text-2xl tracking-[0] leading-[32.4px] whitespace-nowrap">
                 <span className="font-semibold text-[#ffffff]">BR</span>
@@ -101,10 +104,12 @@ const LayoutContent = ({ children }: RootLayoutProps): JSX.Element => {
                     }`}
                   >
                     <div className="flex w-full h-6 items-center gap-4">
-                      <img
+                      <Image
                         className="w-6 h-6"
                         alt={`${item.label} icon`}
                         src={item.icon}
+                        width={24}
+                        height={24}
                       />
                       <div
                         className={`[font-family:'Inter',Helvetica] text-sm tracking-[0] leading-[19.6px] whitespace-nowrap ${
@@ -123,7 +128,7 @@ const LayoutContent = ({ children }: RootLayoutProps): JSX.Element => {
           </div>
 
           <div className="flex flex-col items-start gap-2 w-full">
-            <img className="w-full h-px" alt="Line" src="/line.svg" />
+            <Image className="w-full h-px" alt="Line" src="/line.svg" width={1000} height={1} />
             <div className="inline-flex h-14 items-center justify-center p-4 flex-col gap-2.5 rounded-lg">
               <div className="w-full items-center gap-1 flex">
                 <div className="inline-flex flex-col items-start justify-center gap-1">
@@ -146,10 +151,12 @@ const LayoutContent = ({ children }: RootLayoutProps): JSX.Element => {
             <div className="[font-family:'Inter',Helvetica] font-bold text-[#135e35] text-xl tracking-[0] leading-[normal] whitespace-nowrap">
               The 2025 Bid Round Portal
             </div>
-            <img
+            <Image
               className="w-11 h-11"
               alt="Frame"
               src="/assets/icons/dashboard/active-profile-icon.svg"
+              width={44}
+              height={44}
             />
           </header>
         )}
